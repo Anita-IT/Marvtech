@@ -22,6 +22,8 @@ class SiteParser(HTMLParser):
         self.current_page_href = None
         self.inside_hero = False
         self.header_inside_hero = False
+        self.who_visual = False
+        self.who_image = False
         self.local_references = []
 
     def handle_starttag(self, tag, attrs):
@@ -48,6 +50,17 @@ class SiteParser(HTMLParser):
 
         if tag == "button" and attributes.get("aria-controls") == "primary-navigation":
             self.menu_button = True
+
+        if "who-we-are-visual" in classes:
+            self.who_visual = True
+
+        if (
+            tag == "img"
+            and "who-we-are-image" in classes
+            and attributes.get("src") == "../static/image/removed background.png"
+            and attributes.get("alt")
+        ):
+            self.who_image = True
 
         if tag == "script" and attributes.get("src") == "../static/js/main.js" and "defer" in attributes:
             self.script_hook = True
@@ -126,6 +139,10 @@ if parser.current_page_href != "index.html":
     )
 if parser.header_inside_hero:
     errors.append("fixed site header must not be trapped inside the hero stacking context")
+if parser.who_visual:
+    errors.append("Who We Are section must not include an image container")
+if not parser.who_image:
+    errors.append("Who We Are section must place the selected image beside its text")
 
 contact_path = root / "template" / "contact.html"
 contact_parser = ContactPageParser()

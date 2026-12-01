@@ -330,7 +330,7 @@ a {
     font-family: var(--font-heading);
     font-size: 0.9rem;
     font-weight: 800;
-    gap: 0.7rem;
+    gap: 0.1rem;
     letter-spacing: 0.12em;
     min-height: 2.75rem;
     position: relative;
@@ -532,14 +532,44 @@ a {
 }
 
 .who-we-are-section {
-    background:
-        radial-gradient(circle at 8% 15%, rgba(47, 128, 255, 0.18), transparent 28%),
-        var(--color-ink);
-    color: var(--color-white);
+    background: var(--color-white);
+    color: var(--color-text);
+    margin-block: var(--space-5);
+    overflow: hidden;
+    padding-block: var(--space-5);
 }
 
 .who-we-are-section .section-eyebrow {
-    color: var(--color-blue-bright);
+    color: var(--color-navy);
+    font-size: clamp(2.7rem, 5vw, 5rem);
+    letter-spacing: -0.05em;
+}
+
+.who-we-are-layout {
+    align-items: center;
+    display: grid;
+    gap: clamp(2.5rem, 6vw, 6rem);
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    margin: 0 auto;
+    max-width: var(--container);
+}
+
+.who-we-are-image {
+    border-radius: clamp(1.5rem, 3vw, 2.5rem);
+    filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.3));
+    height: auto;
+    justify-self: center;
+    max-width: 32rem;
+    width: 100%;
+}
+
+.who-we-are-content {
+    min-width: 0;
+}
+
+.who-we-are-heading {
+    margin: 0;
+    text-align: left;
 }
 
 .who-we-are-grid,
@@ -551,37 +581,47 @@ a {
 }
 
 .who-we-are-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    margin-top: var(--space-4);
 }
 
 .who-we-are-card {
-    background: linear-gradient(145deg, rgba(16, 44, 64, 0.92), rgba(7, 27, 51, 0.8));
-    border: 1px solid rgba(120, 173, 255, 0.16);
-    border-radius: var(--radius-lg);
-    min-height: 17rem;
-    padding: clamp(1.75rem, 3vw, 2.5rem);
+    align-items: start;
+    border-top: 1px solid var(--color-border);
+    display: grid;
+    gap: var(--space-3);
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: 1.4rem 0;
     position: relative;
 }
 
-.who-we-are-card::before {
-    background: var(--color-blue);
-    border-radius: 999px;
-    content: "";
-    height: 0.25rem;
-    left: 2.5rem;
-    position: absolute;
-    top: 0;
-    width: 3rem;
+.who-we-are-card:last-child {
+    border-bottom: 1px solid var(--color-border);
+}
+
+.who-we-are-number {
+    align-items: center;
+    background: var(--color-surface-alt);
+    border: 1px solid rgba(47, 128, 255, 0.28);
+    border-radius: 50%;
+    color: var(--color-blue);
+    display: flex;
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    font-weight: 800;
+    height: 2.7rem;
+    justify-content: center;
+    width: 2.7rem;
 }
 
 .who-we-are-card h3 {
-    color: var(--color-white);
-    font-size: clamp(1.2rem, 1.8vw, 1.55rem);
+    color: var(--color-navy);
+    font-size: clamp(1.1rem, 1.6vw, 1.4rem);
 }
 
 .who-we-are-card p {
-    color: rgba(255, 255, 255, 0.68);
-    margin-top: var(--space-2);
+    color: var(--color-muted);
+    margin-top: 0.45rem;
 }
 
 .why-choose-us-section {
@@ -794,8 +834,7 @@ html:not(.no-js) [data-reveal].is-visible {
 
     .who-we-are-card:hover {
         border-color: rgba(120, 173, 255, 0.42);
-        box-shadow: var(--shadow-md);
-        transform: translateY(-0.45rem);
+        transform: translateX(0.35rem);
     }
 
     .why-choose-us-card:hover img {
@@ -915,12 +954,15 @@ html:not(.no-js) [data-reveal].is-visible {
         width: 100%;
     }
 
-    .who-we-are-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    .who-we-are-layout {
+        gap: var(--space-5);
+        grid-template-columns: 1fr;
+        margin-inline: auto;
+        max-width: 48rem;
     }
 
-    .who-we-are-card:last-child {
-        grid-column: 1 / -1;
+    .who-we-are-image {
+        max-width: 28rem;
     }
 
     .feature-products {
@@ -994,23 +1036,26 @@ html:not(.no-js) [data-reveal].is-visible {
         padding: var(--space-6) 1.25rem;
     }
 
+    .who-we-are-section {
+        padding-block: var(--space-4);
+    }
+
     .section-eyebrow {
         font-size: 1.25rem;
         letter-spacing: 0.12em;
     }
 
-    .who-we-are-grid,
     .why-choose-us-grid {
         grid-template-columns: 1fr;
         margin-top: var(--space-4);
     }
 
-    .who-we-are-card:last-child {
-        grid-column: auto;
+    .who-we-are-section .section-eyebrow {
+        font-size: clamp(2.5rem, 14vw, 4rem);
     }
 
     .who-we-are-card {
-        min-height: auto;
+        gap: var(--space-2);
     }
 
     .why-choose-us-card img {
