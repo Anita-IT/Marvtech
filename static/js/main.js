@@ -1,0 +1,86 @@
+const root = document.documentElement;
+const header = document.querySelector(".site-header");
+const menuToggle = document.querySelector(".nav-toggle");
+const navigation = document.querySelector("#primary-navigation");
+const navigationLinks = document.querySelectorAll(".nav-links a");
+const revealElements = document.querySelectorAll("[data-reveal]");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+root.classList.remove("no-js");
+
+function setHeaderState() {
+    if (!header) return;
+    header.classList.toggle("is-scrolled", window.scrollY > 24);
+}
+
+function setMenuState(open) {
+    if (!menuToggle || !navigation) return;
+
+    menuToggle.classList.toggle("is-open", open);
+    navigation.classList.toggle("is-open", open);
+    document.body.classList.toggle("menu-open", open);
+    menuToggle.setAttribute("aria-expanded", String(open));
+    menuToggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+}
+
+function closeMenu() {
+    setMenuState(false);
+}
+
+if (menuToggle && navigation) {
+    setMenuState(false);
+
+    menuToggle.addEventListener("click", () => {
+        const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+        setMenuState(!isOpen);
+    });
+
+    navigationLinks.forEach((link) => {
+        link.addEventListener("click", closeMenu);
+    });
+
+    document.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape" || menuToggle.getAttribute("aria-expanded") !== "true") return;
+        closeMenu();
+        menuToggle.focus?.();
+    });
+
+    window.addEventListener("resize", () => {
+        if (window.innerWidth > 768) closeMenu();
+    });
+}
+
+let scrollFramePending = false;
+
+window.addEventListener("scroll", () => {
+    if (scrollFramePending) return;
+    scrollFramePending = true;
+
+    window.requestAnimationFrame(() => {
+        setHeaderState();
+        scrollFramePending = false;
+    });
+}, { passive: true });
+
+setHeaderState();
+
+function revealAll() {
+    revealElements.forEach((element) => element.classList.add("is-visible"));
+}
+
+if (reducedMotion.matches || typeof window.IntersectionObserver !== "function") {
+    revealAll();
+} else {
+    const revealObserver = new window.IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+        });
+    }, {
+        rootMargin: "0px 0px -8% 0px",
+        threshold: 0.12,
+    });
+
+    revealElements.forEach((element) => revealObserver.observe(element));
+}

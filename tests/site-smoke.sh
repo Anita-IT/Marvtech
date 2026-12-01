@@ -1,0 +1,332 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+project_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+python3 - "$project_root" <<'PY'
+from html.parser import HTMLParser
+from pathlib import Path
+import re
+import sys
+
+
+class SiteParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.h1_count = 0
+        self.ids = set()
+        self.skip_link = False
+        self.menu_button = False
+        self.script_hook = False
+        self.current_page_href = None
+        self.local_references = []
+
+    def handle_starttag(self, tag, attrs):
+        attributes = dict(attrs)
+        element_id = attributes.get("id")
+        if element_id:
+            self.ids.add(element_id)
+
+        if tag == "h1":
+            self.h1_count += 1
+
+        classes = attributes.get("class", "").split()
+        if tag == "a" and "skip-link" in classes and attributes.get("href") == "#main-content":
+            self.skip_link = True
+
+        if tag == "a" and attributes.get("aria-current") == "page":
+            self.current_page_href = attributes.get("href")
+
+        if tag == "button" and attributes.get("aria-controls") == "primary-navigation":
+            self.menu_button = True
+
+        if tag == "script" and attributes.get("src") == "../static/js/main.js" and "defer" in attributes:
+            self.script_hook = True
+
+        for attribute in ("src", "href"):
+            reference = attributes.get(attribute)
+            if not reference or reference.startswith(("#", "http://", "https://", "mailto:", "tel:")):
+                continue
+            if tag == "script":
+                continue
+            self.local_references.append(reference)
+
+
+root = Path(sys.argv[1])
+html_path = root / "template" / "index.html"
+parser = SiteParser()
+parser.feed(html_path.read_text(encoding="utf-8"))
+
+errors = []
+if parser.h1_count != 1:
+    errors.append(f"expected exactly one h1, found {parser.h1_count}")
+if "main-content" not in parser.ids:
+    errors.append("missing #main-content")
+if "primary-navigation" not in parser.ids:
+    errors.append("missing #primary-navigation")
+if not parser.skip_link:
+    errors.append("missing skip link to #main-content")
+if not parser.menu_button:
+    errors.append("missing navigation button with aria-controls=primary-navigation")
+if not parser.script_hook:
+    errors.append("missing deferred ../static/js/main.js script hook")
+if parser.current_page_href != "index.html":
+    errors.append(
+        f"current-page navigation link must point to index.html, found {parser.current_page_href!r}"
+    )
+
+for reference in parser.local_references:
+    target = (html_path.parent / reference).resolve()
+    if not target.exists():
+        errors.append(f"broken local reference: {reference}")
+
+css_path = root / "static" / "css" / "style.css"
+css = css_path.read_text(encoding="utf-8")
+css_contracts = {
+    "semantic near-black token": "--color-ink:",
+    "semantic midnight token": "--color-navy:",
+    "semantic blue token": "--color-blue:",
+    "semantic surface token": "--color-surface:",
+    "semantic text token": "--color-text:",
+    "semantic border token": "--color-border:",
+    "heading font token": "--font-heading:",
+    "body font token": "--font-body:",
+    "spacing token": "--space-1:",
+    "motion token": "--duration-fast:",
+    "scrolled navigation state": ".is-scrolled",
+    "open navigation state": ".is-open",
+    "visible reveal state": ".is-visible",
+    "body menu state": ".menu-open",
+    "keyboard focus style": ":focus-visible",
+    "reduced motion support": "prefers-reduced-motion: reduce",
+    "desktop/tablet breakpoint": "max-width: 1024px",
+    "tablet/mobile breakpoint": "max-width: 768px",
+    "small mobile breakpoint": "max-width: 700px",
+}
+
+for label, marker in css_contracts.items():
+    if marker not in css:
+        errors.append(f"missing CSS contract: {label}")
+
+brand_rule = re.search(r"\.site-brand\s*\{(?P<body>[^}]*)\}", css, re.DOTALL)
+if not brand_rule or "position: relative;" not in brand_rule.group("body") or "z-index: 2;" not in brand_rule.group("body"):
+    errors.append("site brand must remain above the open mobile navigation panel")
+
+if errors:
+    print("Site smoke test failed:")
+    for error in errors:
+        print(f"- {error}")
+    raise SystemExit(1)
+
+print("Site smoke test passed: HTML structure, local references, and CSS contracts are valid.")
+PY
+
+script_path="$project_root/static/js/main.js"
+if [[ ! -f "$script_path" ]]; then
+    echo "Site smoke test failed: missing static/js/main.js"
+    exit 1
+fi
+
+node - "$project_root" <<'JS'
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+
+class ClassList {
+    constructor(initial = []) {
+        this.values = new Set(initial);
+    }
+
+    add(...names) {
+        names.forEach((name) => this.values.add(name));
+    }
+
+    remove(...names) {
+        names.forEach((name) => this.values.delete(name));
+    }
+
+    toggle(name, force) {
+        if (force === true) {
+            this.values.add(name);
+            return true;
+        }
+        if (force === false) {
+            this.values.delete(name);
+            return false;
+        }
+        if (this.values.has(name)) {
+            this.values.delete(name);
+            return false;
+        }
+        this.values.add(name);
+        return true;
+    }
+
+    contains(name) {
+        return this.values.has(name);
+    }
+}
+
+class FakeElement {
+    constructor(classes = []) {
+        this.attributes = new Map();
+        this.classList = new ClassList(classes);
+        this.listeners = new Map();
+    }
+
+    addEventListener(type, listener) {
+        const listeners = this.listeners.get(type) || [];
+        listeners.push(listener);
+        this.listeners.set(type, listeners);
+    }
+
+    dispatch(type, event = {}) {
+        for (const listener of this.listeners.get(type) || []) {
+            listener(event);
+        }
+    }
+
+    setAttribute(name, value) {
+        this.attributes.set(name, String(value));
+    }
+
+    getAttribute(name) {
+        return this.attributes.get(name);
+    }
+}
+
+function assert(condition, message) {
+    if (!condition) {
+        throw new Error(message);
+    }
+}
+
+function createEnvironment({ reducedMotion = false, observerAvailable = true } = {}) {
+    const header = new FakeElement(["site-header"]);
+    const toggle = new FakeElement(["nav-toggle"]);
+    const nav = new FakeElement(["site-nav"]);
+    const links = Array.from({ length: 4 }, () => new FakeElement());
+    const reveals = Array.from({ length: 3 }, () => new FakeElement());
+    const html = new FakeElement(["no-js"]);
+    const body = new FakeElement();
+    const documentListeners = new Map();
+    const windowListeners = new Map();
+    const observerInstances = [];
+
+    const document = {
+        documentElement: html,
+        body,
+        querySelector(selector) {
+            return {
+                ".site-header": header,
+                ".nav-toggle": toggle,
+                "#primary-navigation": nav,
+            }[selector] || null;
+        },
+        querySelectorAll(selector) {
+            if (selector === ".nav-links a") return links;
+            if (selector === "[data-reveal]") return reveals;
+            return [];
+        },
+        addEventListener(type, listener) {
+            const listeners = documentListeners.get(type) || [];
+            listeners.push(listener);
+            documentListeners.set(type, listeners);
+        },
+        dispatch(type, event = {}) {
+            for (const listener of documentListeners.get(type) || []) listener(event);
+        },
+    };
+
+    class FakeIntersectionObserver {
+        constructor(callback, options) {
+            this.callback = callback;
+            this.options = options;
+            this.observed = [];
+            this.unobserved = [];
+            observerInstances.push(this);
+        }
+
+        observe(element) {
+            this.observed.push(element);
+        }
+
+        unobserve(element) {
+            this.unobserved.push(element);
+        }
+    }
+
+    const environment = {
+        console,
+        document,
+        innerWidth: 375,
+        scrollY: 0,
+        matchMedia: () => ({ matches: reducedMotion }),
+        requestAnimationFrame: (callback) => callback(),
+        addEventListener(type, listener) {
+            const listeners = windowListeners.get(type) || [];
+            listeners.push(listener);
+            windowListeners.set(type, listeners);
+        },
+        dispatch(type, event = {}) {
+            for (const listener of windowListeners.get(type) || []) listener(event);
+        },
+    };
+
+    if (observerAvailable) {
+        environment.IntersectionObserver = FakeIntersectionObserver;
+    }
+    environment.window = environment;
+
+    return { environment, header, toggle, nav, links, reveals, html, body, document, observerInstances };
+}
+
+const root = process.argv[2];
+const source = fs.readFileSync(path.join(root, "static/js/main.js"), "utf8");
+
+const standard = createEnvironment();
+vm.runInNewContext(source, standard.environment);
+
+assert(!standard.html.classList.contains("no-js"), "script should remove the no-js class");
+standard.environment.scrollY = 25;
+standard.environment.dispatch("scroll");
+assert(standard.header.classList.contains("is-scrolled"), "header should change after scrolling beyond 24px");
+
+standard.toggle.dispatch("click");
+assert(standard.nav.classList.contains("is-open"), "menu should open from the toggle");
+assert(standard.toggle.classList.contains("is-open"), "toggle should expose its open state");
+assert(standard.toggle.getAttribute("aria-expanded") === "true", "open menu should set aria-expanded=true");
+assert(standard.body.classList.contains("menu-open"), "open menu should lock body scrolling");
+
+standard.links[0].dispatch("click");
+assert(!standard.nav.classList.contains("is-open"), "selecting a navigation link should close the menu");
+
+standard.toggle.dispatch("click");
+standard.document.dispatch("keydown", { key: "Escape" });
+assert(!standard.nav.classList.contains("is-open"), "Escape should close the menu");
+
+standard.toggle.dispatch("click");
+standard.environment.innerWidth = 900;
+standard.environment.dispatch("resize");
+assert(!standard.nav.classList.contains("is-open"), "desktop resize should close the mobile menu");
+assert(standard.toggle.getAttribute("aria-expanded") === "false", "closed menu should set aria-expanded=false");
+
+assert(standard.observerInstances.length === 1, "standard motion should create one reveal observer");
+const observer = standard.observerInstances[0];
+assert(observer.observed.length === standard.reveals.length, "observer should watch every reveal element");
+observer.callback([{ target: standard.reveals[0], isIntersecting: true }], observer);
+assert(standard.reveals[0].classList.contains("is-visible"), "intersecting content should become visible");
+assert(observer.unobserved.includes(standard.reveals[0]), "revealed content should be unobserved");
+
+const reduced = createEnvironment({ reducedMotion: true });
+vm.runInNewContext(source, reduced.environment);
+assert(reduced.reveals.every((element) => element.classList.contains("is-visible")), "reduced motion should reveal content immediately");
+assert(reduced.observerInstances.length === 0, "reduced motion should not create a reveal observer");
+
+const fallback = createEnvironment({ observerAvailable: false });
+vm.runInNewContext(source, fallback.environment);
+assert(fallback.reveals.every((element) => element.classList.contains("is-visible")), "missing IntersectionObserver should reveal content immediately");
+
+console.log("Site interaction test passed: navigation and reveal behavior are valid.");
+JS
