@@ -189,10 +189,10 @@ for label, marker in css_contracts.items():
     if marker not in css:
         errors.append(f"missing CSS contract: {label}")
 
-contact_background = root / "static" / "image" / "glossy-floating-tech-showcase.png"
+contact_background = root / "static" / "image" / "neon-floating-tech-showcase.png"
 if not contact_background.exists():
     errors.append("missing contact background image asset")
-if "../image/glossy-floating-tech-showcase.png" not in css:
+if "../image/neon-floating-tech-showcase.png" not in css:
     errors.append("contact page CSS must reference the supplied background image")
 
 brand_rule = re.search(r"\.site-brand\s*\{(?P<body>[^}]*)\}", css, re.DOTALL)
