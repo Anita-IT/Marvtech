@@ -65,6 +65,43 @@ class SiteParser(HTMLParser):
             self.inside_hero = False
 
 
+class ContactPageParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.body_classes = set()
+        self.stylesheet = False
+        self.script = False
+        self.current_page_href = None
+        self.form = False
+        self.labels = set()
+        self.controls = {}
+        self.submit_button = False
+
+    def handle_starttag(self, tag, attrs):
+        attributes = dict(attrs)
+        if tag == "body":
+            self.body_classes.update(attributes.get("class", "").split())
+        if tag == "link" and attributes.get("rel") == "stylesheet":
+            self.stylesheet = attributes.get("href") == "../static/css/style.css"
+        if tag == "script" and attributes.get("src") == "../static/js/main.js":
+            self.script = "defer" in attributes
+        if tag == "a" and attributes.get("aria-current") == "page":
+            self.current_page_href = attributes.get("href")
+        classes = attributes.get("class", "").split()
+        if tag == "form" and "contact-form" in classes:
+            self.form = True
+        if tag == "label" and attributes.get("for"):
+            self.labels.add(attributes["for"])
+        if tag in ("input", "textarea") and attributes.get("id"):
+            control_type = attributes.get("type", "textarea" if tag == "textarea" else "text")
+            self.controls[attributes["id"]] = {
+                "type": control_type,
+                "required": "required" in attributes,
+            }
+        if tag == "button" and attributes.get("type") == "submit":
+            self.submit_button = True
+
+
 root = Path(sys.argv[1])
 html_path = root / "template" / "index.html"
 parser = SiteParser()
@@ -89,6 +126,35 @@ if parser.current_page_href != "index.html":
     )
 if parser.header_inside_hero:
     errors.append("fixed site header must not be trapped inside the hero stacking context")
+
+contact_path = root / "template" / "contact.html"
+contact_parser = ContactPageParser()
+contact_parser.feed(contact_path.read_text(encoding="utf-8"))
+if "contact-page" not in contact_parser.body_classes:
+    errors.append("contact page must use the contact-page body class")
+if not contact_parser.stylesheet:
+    errors.append("contact page must load the shared stylesheet")
+if not contact_parser.script:
+    errors.append("contact page must load the deferred shared script")
+if contact_parser.current_page_href != "contact.html":
+    errors.append("contact page navigation must identify Contact as the current page")
+if not contact_parser.form:
+    errors.append("contact page must include a contact form")
+
+expected_contact_controls = {
+    "full-name": {"type": "text", "required": True},
+    "email": {"type": "email", "required": True},
+    "phone": {"type": "tel", "required": False},
+    "subject": {"type": "text", "required": True},
+    "message": {"type": "textarea", "required": True},
+}
+for control_id, expected in expected_contact_controls.items():
+    if contact_parser.controls.get(control_id) != expected:
+        errors.append(f"contact form field #{control_id} is missing or has incorrect validation")
+    if control_id not in contact_parser.labels:
+        errors.append(f"contact form field #{control_id} must have an associated label")
+if not contact_parser.submit_button:
+    errors.append("contact form must include a submit button")
 
 for reference in parser.local_references:
     target = (html_path.parent / reference).resolve()
@@ -122,6 +188,12 @@ css_contracts = {
 for label, marker in css_contracts.items():
     if marker not in css:
         errors.append(f"missing CSS contract: {label}")
+
+contact_background = root / "static" / "image" / "glossy-floating-tech-showcase.png"
+if not contact_background.exists():
+    errors.append("missing contact background image asset")
+if "../image/glossy-floating-tech-showcase.png" not in css:
+    errors.append("contact page CSS must reference the supplied background image")
 
 brand_rule = re.search(r"\.site-brand\s*\{(?P<body>[^}]*)\}", css, re.DOTALL)
 if not brand_rule or "position: relative;" not in brand_rule.group("body") or "z-index: 2;" not in brand_rule.group("body"):
