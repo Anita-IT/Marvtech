@@ -20,6 +20,8 @@ class SiteParser(HTMLParser):
         self.menu_button = False
         self.script_hook = False
         self.current_page_href = None
+        self.inside_hero = False
+        self.header_inside_hero = False
         self.local_references = []
 
     def handle_starttag(self, tag, attrs):
@@ -32,6 +34,12 @@ class SiteParser(HTMLParser):
             self.h1_count += 1
 
         classes = attributes.get("class", "").split()
+        if tag == "section" and "hero" in classes:
+            self.inside_hero = True
+
+        if tag == "header" and "site-header" in classes and self.inside_hero:
+            self.header_inside_hero = True
+
         if tag == "a" and "skip-link" in classes and attributes.get("href") == "#main-content":
             self.skip_link = True
 
@@ -51,6 +59,10 @@ class SiteParser(HTMLParser):
             if tag == "script":
                 continue
             self.local_references.append(reference)
+
+    def handle_endtag(self, tag):
+        if tag == "section" and self.inside_hero:
+            self.inside_hero = False
 
 
 root = Path(sys.argv[1])
@@ -75,6 +87,8 @@ if parser.current_page_href != "index.html":
     errors.append(
         f"current-page navigation link must point to index.html, found {parser.current_page_href!r}"
     )
+if parser.header_inside_hero:
+    errors.append("fixed site header must not be trapped inside the hero stacking context")
 
 for reference in parser.local_references:
     target = (html_path.parent / reference).resolve()

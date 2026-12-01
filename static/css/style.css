@@ -361,7 +361,6 @@ a {
 }
 
 .who-we-are-section,
-.mission-vision-section,
 .why-choose-us-section,
 .feature-section {
     padding: var(--space-7) clamp(1.5rem, 6vw, 5.5rem);
@@ -392,7 +391,6 @@ a {
 }
 
 .who-we-are-grid,
-.mission-vision-grid,
 .why-choose-us-grid {
     display: grid;
     gap: var(--space-3);
@@ -432,54 +430,6 @@ a {
 .who-we-are-card p {
     color: rgba(255, 255, 255, 0.68);
     margin-top: var(--space-2);
-}
-
-.mission-vision-section {
-    background: var(--color-surface);
-}
-
-.mission-vision-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.mission-vision-card {
-    align-items: flex-end;
-    background: linear-gradient(145deg, var(--color-navy), var(--color-navy-soft));
-    border: 1px solid rgba(120, 173, 255, 0.18);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-sm);
-    color: var(--color-white);
-    display: flex;
-    min-height: 20rem;
-    overflow: hidden;
-    padding: clamp(2rem, 4vw, 3.25rem);
-    position: relative;
-}
-
-.mission-vision-card:nth-child(2) {
-    background: linear-gradient(145deg, #1556aa, #2f80ff);
-    box-shadow: var(--shadow-blue);
-}
-
-.mission-vision-card::after {
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 50%;
-    content: "";
-    height: 15rem;
-    position: absolute;
-    right: -6rem;
-    top: -7rem;
-    width: 15rem;
-}
-
-.mission-vision-card h3 {
-    font-size: clamp(1.6rem, 3vw, 2.4rem);
-}
-
-.mission-vision-card p {
-    color: rgba(255, 255, 255, 0.76);
-    margin-top: var(--space-2);
-    max-width: 31rem;
 }
 
 .why-choose-us-section {
@@ -664,7 +614,6 @@ html:not(.no-js) [data-reveal].is-visible {
 }
 
 .who-we-are-card:nth-child(2),
-.mission-vision-card:nth-child(2),
 .why-choose-us-card:nth-child(2),
 .feature-card:nth-child(2) {
     --reveal-order: 1;
@@ -683,7 +632,6 @@ html:not(.no-js) [data-reveal].is-visible {
 
 @media (hover: hover) and (pointer: fine) {
     .who-we-are-card,
-    .mission-vision-card,
     .why-choose-us-card img,
     .feature-card {
         transition:
@@ -692,8 +640,7 @@ html:not(.no-js) [data-reveal].is-visible {
             border-color var(--duration-fast) ease;
     }
 
-    .who-we-are-card:hover,
-    .mission-vision-card:hover {
+    .who-we-are-card:hover {
         border-color: rgba(120, 173, 255, 0.42);
         box-shadow: var(--shadow-md);
         transform: translateY(-0.45rem);
@@ -864,7 +811,6 @@ html:not(.no-js) [data-reveal].is-visible {
     }
 
     .who-we-are-section,
-    .mission-vision-section,
     .why-choose-us-section,
     .feature-section {
         padding: var(--space-6) 1.25rem;
@@ -876,7 +822,6 @@ html:not(.no-js) [data-reveal].is-visible {
     }
 
     .who-we-are-grid,
-    .mission-vision-grid,
     .why-choose-us-grid {
         grid-template-columns: 1fr;
         margin-top: var(--space-4);
@@ -886,8 +831,7 @@ html:not(.no-js) [data-reveal].is-visible {
         grid-column: auto;
     }
 
-    .who-we-are-card,
-    .mission-vision-card {
+    .who-we-are-card {
         min-height: auto;
     }
 
