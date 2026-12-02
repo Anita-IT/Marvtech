@@ -276,7 +276,7 @@ a {
     isolation: isolate;
     justify-content: center;
     overflow: hidden;
-    padding: 6.5rem clamp(1.5rem, 8vw, 7.5rem) 4rem;
+    padding: 7.5rem clamp(1.5rem, 8vw, 7.5rem) 4rem;
     position: relative;
 }
 
@@ -342,8 +342,8 @@ a {
 .site-brand img {
     filter: brightness(0) invert(1);
     height: 1.75rem;
-    object-fit: contain;
-    width: 2.9rem;
+    object-fit: cover;
+    width: 1.75rem;
 }
 
 .site-nav,
@@ -430,7 +430,9 @@ a {
 .nav-toggle.is-open span:last-child {
     transform: translateY(-0.45rem) rotate(-45deg);
 }
-
+.hero {
+    min-height: 42rem;
+}
 .hero-content {
     max-width: 52rem;
     position: relative;
@@ -542,7 +544,7 @@ a {
 
 .who-we-are-section .section-eyebrow {
     color: var(--color-navy);
-    font-size: clamp(2.7rem, 5vw, 5rem);
+    font-size: clamp(2rem, 5vw, 3rem);
     letter-spacing: -0.05em;
 }
 
