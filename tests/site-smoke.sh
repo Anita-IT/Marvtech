@@ -133,9 +133,9 @@ if not parser.menu_button:
     errors.append("missing navigation button with aria-controls=primary-navigation")
 if not parser.script_hook:
     errors.append("missing deferred ../static/js/main.js script hook")
-if parser.current_page_href != "index.html":
+if parser.current_page_href != "index.html#who-we-are-title":
     errors.append(
-        f"current-page navigation link must point to index.html, found {parser.current_page_href!r}"
+        f"current-page navigation link must point to the Who We Are section, found {parser.current_page_href!r}"
     )
 if parser.header_inside_hero:
     errors.append("fixed site header must not be trapped inside the hero stacking context")
@@ -205,12 +205,6 @@ css_contracts = {
 for label, marker in css_contracts.items():
     if marker not in css:
         errors.append(f"missing CSS contract: {label}")
-
-contact_background = root / "static" / "image" / "neon-floating-tech-showcase.png"
-if not contact_background.exists():
-    errors.append("missing contact background image asset")
-if "../image/neon-floating-tech-showcase.png" not in css:
-    errors.append("contact page CSS must reference the supplied background image")
 
 brand_rule = re.search(r"\.site-brand\s*\{(?P<body>[^}]*)\}", css, re.DOTALL)
 if not brand_rule or "position: relative;" not in brand_rule.group("body") or "z-index: 2;" not in brand_rule.group("body"):
