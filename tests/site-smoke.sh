@@ -216,6 +216,14 @@ brand_rule = re.search(r"\.site-brand\s*\{(?P<body>[^}]*)\}", css, re.DOTALL)
 if not brand_rule or "position: relative;" not in brand_rule.group("body") or "z-index: 2;" not in brand_rule.group("body"):
     errors.append("site brand must remain above the open mobile navigation panel")
 
+who_section_rule = re.search(r"\.who-we-are-section\s*\{(?P<body>[^}]*)\}", css, re.DOTALL)
+if not who_section_rule or "margin-block: 0 var(--space-5);" not in who_section_rule.group("body"):
+    errors.append("Who We Are section must meet the hero without top whitespace")
+
+hero_rules = re.findall(r"\.hero\s*\{(?P<body>[^}]*)\}", css, re.DOTALL)
+if any(re.search(r"\bmin-height\s*:", rule) for rule in hero_rules):
+    errors.append("hero height must be content-based rather than viewport or fixed-height based")
+
 if errors:
     print("Site smoke test failed:")
     for error in errors:

@@ -270,12 +270,13 @@ a {
         radial-gradient(circle at 82% 18%, rgba(47, 128, 255, 0.28), transparent 30%),
         radial-gradient(circle at 14% 80%, rgba(16, 67, 112, 0.34), transparent 34%),
         linear-gradient(135deg, var(--color-ink) 0%, var(--color-navy) 58%, #092846 100%);
+    border-bottom-left-radius: clamp(2rem, 4vw, 4rem);
+    border-bottom-right-radius: clamp(2rem, 4vw, 4rem);
     display: flex;
     isolation: isolate;
     justify-content: center;
-    min-height: 100svh;
     overflow: hidden;
-    padding: 8.5rem clamp(1.5rem, 8vw, 7.5rem) 6rem;
+    padding: 6.5rem clamp(1.5rem, 8vw, 7.5rem) 4rem;
     position: relative;
 }
 
@@ -440,7 +441,7 @@ a {
 .hero-content h1 {
     animation: hero-rise 700ms var(--ease-standard) both;
     color: var(--color-white);
-    font-size: clamp(3rem, 7vw, 6.6rem);
+    font-size: clamp(1.5rem, 7vw, 5rem);
     font-weight: 800;
     letter-spacing: -0.055em;
 }
@@ -534,7 +535,7 @@ a {
 .who-we-are-section {
     background: var(--color-white);
     color: var(--color-text);
-    margin-block: var(--space-5);
+    margin-block: 0 var(--space-5);
     overflow: hidden;
     padding-block: var(--space-5);
 }
@@ -1006,8 +1007,7 @@ html:not(.no-js) [data-reveal].is-visible {
     }
 
     .hero {
-        min-height: 46rem;
-        padding: 8rem 1.5rem 5rem;
+        padding: 6rem 1.5rem 3rem;
     }
 
     .hero-content h1 {
