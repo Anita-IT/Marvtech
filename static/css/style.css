@@ -600,7 +600,7 @@ a {
 .who-we-are-layout {
     align-items: center;
     display: grid;
-    gap: clamp(2.5rem, 6vw, 6rem);
+    gap: var(--space-4) clamp(2.5rem, 6vw, 6rem);
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
     margin: 0 auto;
     max-width: var(--container);
@@ -621,6 +621,7 @@ a {
 
 .who-we-are-heading {
     margin-bottom: var(--space-4);
+    text-align: center;
 }
 
 .who-we-are-grid,
@@ -1010,7 +1011,7 @@ html:not(.no-js) [data-reveal].is-visible {
     }
 
     .who-we-are-layout {
-        gap: var(--space-5);
+        gap: var(--space-3);
         grid-template-columns: 1fr;
         margin-inline: auto;
         max-width: 48rem;
@@ -1018,6 +1019,10 @@ html:not(.no-js) [data-reveal].is-visible {
 
     .who-we-are-image {
         max-width: 28rem;
+    }
+
+    .who-we-are-section .section-eyebrow {
+        font-size: clamp(1.4rem, 4vw, 1.75rem);
     }
 
     .feature-products {
@@ -1098,10 +1103,6 @@ html:not(.no-js) [data-reveal].is-visible {
     .why-choose-us-grid {
         grid-template-columns: 1fr;
         margin-top: var(--space-4);
-    }
-
-    .who-we-are-section .section-eyebrow {
-        font-size: clamp(2.5rem, 14vw, 4rem);
     }
 
     .who-we-are-card {
