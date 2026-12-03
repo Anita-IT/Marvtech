@@ -750,44 +750,33 @@ a {
     position: relative;
 }
 
-.feature-card {
-    --reveal-rotate: 0deg;
-    background: rgba(255, 255, 255, 0.96);
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    border-radius: var(--radius-lg);
-    box-shadow: 0 26px 70px rgba(0, 0, 0, 0.28);
+.feature-image {
+    border-radius: calc(var(--radius-lg) - 0.5rem);
     height: 17rem;
-    padding: 0.75rem;
+    object-fit: cover;
     position: absolute;
     width: clamp(9.5rem, 18vw, 13.75rem);
 }
 
-.feature-card img {
-    border-radius: calc(var(--radius-lg) - 0.5rem);
-    height: 100%;
-    object-fit: cover;
-    width: 100%;
-}
-
-.feature-card-one {
+.feature-image-one {
     --reveal-rotate: -15deg;
     left: 0;
     top: 5.5rem;
 }
 
-.feature-card-two {
+.feature-image-two {
     --reveal-rotate: -4deg;
     left: 27%;
     top: 0;
 }
 
-.feature-card-three {
+.feature-image-three {
     --reveal-rotate: 7deg;
     right: 27%;
     top: 1rem;
 }
 
-.feature-card-four {
+.feature-image-four {
     --reveal-rotate: 15deg;
     right: 0;
     top: 5.75rem;
@@ -861,25 +850,25 @@ html:not(.no-js) [data-reveal].is-visible {
 
 .who-we-are-card:nth-child(2),
 .why-choose-us-card:nth-child(2),
-.feature-card:nth-child(2) {
+.feature-image:nth-child(2) {
     --reveal-order: 1;
 }
 
 .who-we-are-card:nth-child(3),
 .why-choose-us-card:nth-child(3),
-.feature-card:nth-child(3) {
+.feature-image:nth-child(3) {
     --reveal-order: 2;
 }
 
 .why-choose-us-card:nth-child(4),
-.feature-card:nth-child(4) {
+.feature-image:nth-child(4) {
     --reveal-order: 3;
 }
 
 @media (hover: hover) and (pointer: fine) {
     .who-we-are-card,
     .why-choose-us-card img,
-    .feature-card {
+    .feature-image {
         transition:
             box-shadow var(--duration-fast) var(--ease-standard),
             transform var(--duration-fast) var(--ease-standard),
@@ -896,7 +885,7 @@ html:not(.no-js) [data-reveal].is-visible {
         transform: translateY(-0.45rem) scale(1.015);
     }
 
-    html:not(.no-js) .feature-card.is-visible:hover {
+    html:not(.no-js) .feature-image.is-visible:hover {
         transform: translate3d(0, -0.45rem, 0) rotate(var(--reveal-rotate)) scale(1.02);
     }
 }
@@ -915,11 +904,11 @@ html:not(.no-js) [data-reveal].is-visible {
         aspect-ratio: 16 / 12;
     }
 
-    .feature-card-one {
+    .feature-image-one {
         left: 1rem;
     }
 
-    .feature-card-four {
+    .feature-image-four {
         right: 1rem;
     }
 }
@@ -1130,11 +1119,7 @@ html:not(.no-js) [data-reveal].is-visible {
         margin-top: var(--space-4);
     }
 
-    .feature-card,
-    .feature-card-one,
-    .feature-card-two,
-    .feature-card-three,
-    .feature-card-four {
+    .feature-products .feature-image {
         --reveal-rotate: 0deg;
         height: 13rem;
         left: auto;
