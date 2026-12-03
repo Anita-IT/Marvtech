@@ -8,6 +8,26 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 root.classList.remove("no-js");
 
+const sectionLink = navigation?.querySelector(".nav-section-link");
+
+if (sectionLink) {
+    const sectionHash = new URL(sectionLink.href).hash;
+
+    function updateCurrentSection() {
+        const isCurrent = window.location.hash === sectionHash
+            && document.getElementById(sectionHash.slice(1));
+
+        if (isCurrent) {
+            sectionLink.setAttribute("aria-current", "location");
+        } else {
+            sectionLink.removeAttribute("aria-current");
+        }
+    }
+
+    updateCurrentSection();
+    window.addEventListener("hashchange", updateCurrentSection);
+}
+
 function setHeaderState() {
     if (!header) return;
     header.classList.toggle("is-scrolled", window.scrollY > 24);
