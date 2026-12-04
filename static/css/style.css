@@ -62,9 +62,6 @@ body.menu-open {
 }
 
 .contact-page {
-    background:
-        linear-gradient(rgba(5, 9, 20, 0.62), rgba(5, 9, 20, 0.78)),
-        url("../image/contact.png") center / cover no-repeat;
     background-color: var(--color-ink);
     color: var(--color-white);
     min-height: 100svh;
@@ -77,6 +74,9 @@ body.menu-open {
 
 .contact-main {
     align-items: center;
+    background:
+        linear-gradient(rgba(5, 9, 20, 0.62), rgba(5, 9, 20, 0.78)),
+        url("../image/contact.png") center / cover no-repeat;
     display: flex;
     justify-content: center;
     min-height: 100svh;
