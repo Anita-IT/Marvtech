@@ -84,6 +84,27 @@ window.addEventListener("scroll", () => {
 
 setHeaderState();
 
+document.querySelectorAll(".feature-item").forEach((item) => {
+    item.addEventListener("pointermove", (event) => {
+        if (event.pointerType !== "mouse" || reducedMotion.matches) return;
+
+        // Use the wrapper's bounds so the image's tilt does not move the reference point.
+        const { left, top, width, height } = item.getBoundingClientRect();
+        const horizontal = Math.max(-0.5, Math.min(0.5, (event.clientX - left) / width - 0.5));
+        const vertical = Math.max(-0.5, Math.min(0.5, (event.clientY - top) / height - 0.5));
+
+        item.style.setProperty("--feature-tilt-x", `${-vertical * 28}deg`);
+        item.style.setProperty("--feature-tilt-y", `${horizontal * 28}deg`);
+        item.classList.add("is-tilting");
+    });
+
+    item.addEventListener("pointerleave", () => {
+        item.classList.remove("is-tilting");
+        item.style.removeProperty("--feature-tilt-x");
+        item.style.removeProperty("--feature-tilt-y");
+    });
+});
+
 function revealAll() {
     revealElements.forEach((element) => element.classList.add("is-visible"));
 }
