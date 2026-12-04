@@ -867,8 +867,7 @@ html:not(.no-js) [data-reveal].is-visible {
 
 @media (hover: hover) and (pointer: fine) {
     .who-we-are-card,
-    .why-choose-us-card img,
-    .feature-image {
+    .why-choose-us-card img {
         transition:
             box-shadow var(--duration-fast) var(--ease-standard),
             transform var(--duration-fast) var(--ease-standard),
@@ -884,9 +883,18 @@ html:not(.no-js) [data-reveal].is-visible {
         box-shadow: var(--shadow-md);
         transform: translateY(-0.45rem) scale(1.015);
     }
+}
 
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     html:not(.no-js) .feature-image.is-visible:hover {
-        transform: translate3d(0, -0.45rem, 0) rotate(var(--reveal-rotate)) scale(1.02);
+        transform:
+            perspective(50rem)
+            translate3d(0, -0.65rem, 1.5rem)
+            rotateZ(var(--reveal-rotate, 0deg))
+            rotateX(10deg)
+            rotateY(-14deg)
+            scale(1.035);
+        z-index: 1;
     }
 }
 
