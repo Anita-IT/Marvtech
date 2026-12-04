@@ -453,7 +453,7 @@ a {
 }
 
 .hero-word-rotator {
-    color: #4679df;
+    color: #D98270;
     display: inline-block;
     position: relative;
     text-align: start;
@@ -679,7 +679,7 @@ a {
 }
 
 .why-choose-us-section {
-    /* Intentionally transparent: the page surface is the section background. */
+    padding-block-start: var(--space-5);
 }
 
 .why-choose-us-grid {
@@ -1090,6 +1090,10 @@ html:not(.no-js) [data-reveal].is-visible {
 
     .who-we-are-section {
         padding-block: var(--space-4);
+    }
+
+    .why-choose-us-section {
+        padding-block-start: var(--space-4);
     }
 
     .section-eyebrow {
