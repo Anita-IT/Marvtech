@@ -763,14 +763,31 @@ a {
 }
 
 .feature-item::after {
-    background: radial-gradient(ellipse, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.13) 42%, transparent 76%);
+    background: radial-gradient(ellipse, rgba(0, 0, 0, 0.48), rgba(0, 0, 0, 0.18) 40%, transparent 74%);
     content: "";
-    height: 0.9rem;
-    inset-inline: 8%;
+    height: clamp(0.75rem, 1.6vw, 1.35rem);
+    left: 50%;
     pointer-events: none;
     position: absolute;
     top: 100%;
+    transform:
+        translateX(-50%)
+        rotate(var(--feature-shadow-angle, 0deg))
+        translateY(var(--feature-shadow-gap, 0.32rem))
+        scaleX(var(--feature-shadow-spread, 1));
+    transform-origin: center top;
+    width: 90%;
     z-index: -1;
+}
+
+/* Keep the shadow level when the card's resting angle is applied. */
+html:not(.no-js) .feature-item::after {
+    --feature-shadow-angle: calc(0deg - var(--reveal-rotate, 0deg));
+}
+
+.feature-item-one,
+.feature-item-four {
+    --feature-shadow-gap: clamp(0.6rem, 1vw, 1rem);
 }
 
 .feature-image {
@@ -913,11 +930,14 @@ html:not(.no-js) [data-reveal].is-visible {
     }
 
     .feature-item::after {
-        transition: opacity var(--duration-fast) ease;
+        transition:
+            opacity var(--duration-fast) ease,
+            transform var(--duration-fast) var(--ease-standard);
     }
 
     .feature-item.is-tilting::after {
-        opacity: 0.7;
+        --feature-shadow-spread: 1.1;
+        opacity: 0.72;
     }
 
     .feature-item .feature-image {
@@ -1176,6 +1196,7 @@ html:not(.no-js) [data-reveal].is-visible {
 
     .feature-products .feature-item {
         --reveal-rotate: 0deg;
+        --feature-shadow-gap: 0.2rem;
         height: 13rem;
         left: auto;
         position: relative;
