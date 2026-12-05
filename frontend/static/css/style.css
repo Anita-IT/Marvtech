@@ -657,8 +657,9 @@ a {
     text-align: center;
 }
 
-#who-we-are-title {
-    scroll-margin-block-start: var(--space-3);
+#who-we-are-title,
+#feature-title {
+    scroll-margin-block-start: 6rem;
 }
 
 .who-we-are-grid,
@@ -858,7 +859,7 @@ html:not(.no-js) .feature-item::after {
     color: rgba(255, 255, 255, 0.72);
     display: grid;
     gap: var(--space-5);
-    grid-template-columns: 1.5fr repeat(3, 1fr);
+    grid-template-columns: 1.5fr repeat(2, 1fr);
     padding: var(--space-6) max(1.5rem, calc((100vw - var(--container)) / 2)) var(--space-3);
 }
 

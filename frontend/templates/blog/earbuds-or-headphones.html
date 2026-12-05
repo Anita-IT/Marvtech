@@ -1,0 +1,28 @@
+{% extends "blog-layout.html" %}
+{% block title %}Earbuds or headphones? How to choose | Marvtech Blog{% endblock %}
+{% block description %}Compare earbuds and over-ear headphones based on comfort, portability, and the places where you listen.{% endblock %}
+{% block content %}
+  <main class="blog-main blog-article-main" id="main-content">
+    <article class="blog-article" aria-labelledby="article-title">
+      <header>
+        <p class="blog-meta"><span>Audio</span><span>1 min read</span></p>
+        <h1 id="article-title">Earbuds or headphones? How to choose</h1>
+      </header>
+
+      <figure class="blog-image blog-image--audio blog-article-image">
+        <img src="{{ url_for('static', filename='image/jbl4.jpg') }}" width="736" height="1008" alt="Red JBL wireless headphones" decoding="async" />
+      </figure>
+
+      <div class="blog-article-body">
+        <h2>Think about where you listen</h2>
+        <p>Earbuds are easy to carry and can be a good fit for commuting or workouts. Over-ear headphones may feel more comfortable for long listening sessions, especially if you dislike wearing earbuds for hours.</p>
+
+        <h2>Try the fit and test the microphone</h2>
+        <p>Try the fit before you buy if you can. If you take lots of calls, listen to microphone samples recorded in a busy room. For travel, check whether the model has noise cancellation and whether you can use it while charging.</p>
+
+        <h2>Check how you’ll charge them</h2>
+        <p>Earbuds usually recharge in their case. Compare how long the buds last on a single charge with the longer figure for the buds and case combined. For headphones, check whether a short charge gives you enough listening time to finish a trip or workday.</p>
+      </div>
+    </article>
+  </main>
+{% endblock %}

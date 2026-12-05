@@ -1,0 +1,93 @@
+{% extends "blog-layout.html" %}
+{% block title %}Blog | Marvtech{% endblock %}
+{% block description %}Browse practical Marvtech guides on phones, laptops, audio, gaming, and everyday tech.{% endblock %}
+{% block extra_head %}
+  {{ super() }}
+  <script src="{{ url_for('static', filename='js/blog.js') }}" defer></script>
+{% endblock %}
+{% block content %}
+  <main class="blog-main" id="main-content">
+    <h1>Discover smarter ways to use tech</h1>
+
+    <div class="blog-filters" role="group" aria-label="Filter articles by category" hidden>
+      <button type="button" data-filter="all" aria-pressed="true">All posts</button>
+      <button type="button" data-filter="phones" aria-pressed="false">Phones &amp; tablets</button>
+      <button type="button" data-filter="computing" aria-pressed="false">Computing</button>
+      <button type="button" data-filter="audio" aria-pressed="false">Audio</button>
+      <button type="button" data-filter="gaming" aria-pressed="false">Gaming</button>
+      <button type="button" data-filter="wearables" aria-pressed="false">Wearables</button>
+    </div>
+    <form class="blog-search" role="search" aria-label="Blog search" hidden>
+      <input id="blog-search-query" type="search" name="q" aria-label="Search blog posts" placeholder="Search blog posts" />
+      <button type="submit" aria-label="Search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="6.5" />
+          <path d="m15.5 15.5 4.5 4.5" />
+        </svg>
+      </button>
+    </form>
+    <p class="blog-status" role="status"></p>
+
+    <div class="blog-grid">
+      <article class="blog-post" data-category="phones" data-keywords="Samsung smartphone foldable camera video storage battery health network compatibility software updates used secondhand price charger repairs return policy">
+        <a class="blog-post-link" href="{{ url_for('routes.blog_article', slug='buying-your-next-phone') }}" aria-labelledby="buying-your-next-phone">
+          <div class="blog-image">
+            <img src="{{ url_for('static', filename='image/phone2.jpg') }}" width="507" height="704" alt="Blue foldable smartphone shown partly open" fetchpriority="high" />
+          </div>
+          <p class="blog-meta"><span>Phones &amp; tablets</span><span>1 min read</span></p>
+          <h2 id="buying-your-next-phone">What to check before buying your next phone</h2>
+        </a>
+      </article>
+
+      <article class="blog-post" data-category="audio" data-keywords="JBL wireless Bluetooth noise cancellation noise cancelling earbuds over-ear listening microphone calls comfort commuting travel workout battery charging case">
+        <a class="blog-post-link" href="{{ url_for('routes.blog_article', slug='earbuds-or-headphones') }}" aria-labelledby="earbuds-or-headphones">
+          <div class="blog-image blog-image--audio">
+            <img src="{{ url_for('static', filename='image/jbl4.jpg') }}" width="736" height="1008" alt="Red JBL wireless headphones" decoding="async" />
+          </div>
+          <p class="blog-meta"><span>Audio</span><span>1 min read</span></p>
+          <h2 id="earbuds-or-headphones">Earbuds or headphones? How to choose</h2>
+        </a>
+      </article>
+
+      <article class="blog-post" data-category="computing" data-keywords="MacBook computer processor apps browsing writing video editing design software keyboard ports screen weight charger monitor projector hub adapter storage drive">
+        <a class="blog-post-link" href="{{ url_for('routes.blog_article', slug='choose-a-laptop') }}" aria-labelledby="choose-a-laptop">
+          <div class="blog-image blog-image--laptop blog-image--cutout">
+            <img src="{{ url_for('static', filename='image/floatinglaptop.png') }}" width="466" height="580" alt="Open silver laptop with a red and black screen" decoding="async" />
+          </div>
+          <p class="blog-meta"><span>Computing</span><span>1 min read</span></p>
+          <h2 id="choose-a-laptop">How to choose a laptop for work or school</h2>
+        </a>
+      </article>
+
+      <article class="blog-post" data-category="phones" data-keywords="Apple iPad tablet stylus handwriting notes note taking study school classes meetings PDF file export cloud sync backup">
+        <a class="blog-post-link" href="{{ url_for('routes.blog_article', slug='tablet-note-taking') }}" aria-labelledby="tablet-note-taking">
+          <div class="blog-image">
+            <img src="{{ url_for('static', filename='image/ipad2.jpg') }}" width="736" height="981" alt="Pink iPad with a stylus" loading="lazy" decoding="async" />
+          </div>
+          <p class="blog-meta"><span>Phones &amp; tablets</span><span>1 min read</span></p>
+          <h2 id="tablet-note-taking">Set up your tablet for better note taking</h2>
+        </a>
+      </article>
+
+      <article class="blog-post" data-category="gaming" data-keywords="gamepad console PC Bluetooth wired wireless USB cable adapter controller compatibility grip buttons triggers analog sticks stick drift charging battery">
+        <a class="blog-post-link" href="{{ url_for('routes.blog_article', slug='choose-a-game-controller') }}" aria-labelledby="choose-a-game-controller">
+          <div class="blog-image blog-image--gaming blog-image--cutout">
+            <img src="{{ url_for('static', filename='image/ed29b763-e547-4d79-8190-07128b311aa9_removalai_preview.png') }}" width="600" height="600" alt="Blue game controller with gold accents" loading="lazy" decoding="async" />
+          </div>
+          <p class="blog-meta"><span>Gaming</span><span>1 min read</span></p>
+          <h2 id="choose-a-game-controller">What to look for in a game controller</h2>
+        </a>
+      </article>
+
+      <article class="blog-post" data-category="wearables" data-keywords="smartwatch watch fitness running built-in GPS calls notifications phone compatibility sleep charging battery band comfort offline music cellular mobile plan">
+        <a class="blog-post-link" href="{{ url_for('routes.blog_article', slug='smartwatch-features') }}" aria-labelledby="smartwatch-features">
+          <div class="blog-image blog-image--watch blog-image--cutout">
+            <img src="{{ url_for('static', filename='image/smartwatch.png') }}" width="461" height="600" alt="Smartwatch with a white band" loading="lazy" decoding="async" />
+          </div>
+          <p class="blog-meta"><span>Wearables</span><span>1 min read</span></p>
+          <h2 id="smartwatch-features">Which smartwatch features will you actually use?</h2>
+        </a>
+      </article>
+    </div>
+  </main>
+{% endblock %}

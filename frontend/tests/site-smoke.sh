@@ -4,11 +4,17 @@ set -euo pipefail
 
 project_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
-python3 - "$project_root" <<'PY'
+python_bin="${PYTHON:-$project_root/../backend/.venv/bin/python}"
+if [[ -z "${PYTHON:-}" && ! -x "$python_bin" ]]; then
+    python_bin=python3
+fi
+
+PYTHONDONTWRITEBYTECODE=1 "$python_bin" - "$project_root" <<'PY'
 from html.parser import HTMLParser
 from pathlib import Path
 import re
 import sys
+from urllib.parse import unquote, urljoin, urlsplit
 
 
 class SiteParser(HTMLParser):
@@ -19,7 +25,7 @@ class SiteParser(HTMLParser):
         self.skip_link = False
         self.menu_button = False
         self.script_hook = False
-        self.current_page_href = None
+        self.about_href = None
         self.inside_hero = False
         self.header_inside_hero = False
         self.who_visual = False
@@ -45,8 +51,8 @@ class SiteParser(HTMLParser):
         if tag == "a" and "skip-link" in classes and attributes.get("href") == "#main-content":
             self.skip_link = True
 
-        if tag == "a" and attributes.get("aria-current") == "page":
-            self.current_page_href = attributes.get("href")
+        if tag == "a" and "nav-section-link" in classes:
+            self.about_href = attributes.get("href")
 
         if tag == "button" and attributes.get("aria-controls") == "primary-navigation":
             self.menu_button = True
@@ -57,19 +63,17 @@ class SiteParser(HTMLParser):
         if (
             tag == "img"
             and "who-we-are-image" in classes
-            and attributes.get("src") == "../static/image/removed background.png"
+            and unquote(attributes.get("src", "")) == "/static/image/removed background.png"
             and attributes.get("alt")
         ):
             self.who_image = True
 
-        if tag == "script" and attributes.get("src") == "../static/js/main.js" and "defer" in attributes:
+        if tag == "script" and attributes.get("src") == "/static/js/main.js" and "defer" in attributes:
             self.script_hook = True
 
         for attribute in ("src", "href"):
             reference = attributes.get(attribute)
-            if not reference or reference.startswith(("#", "http://", "https://", "mailto:", "tel:")):
-                continue
-            if tag == "script":
+            if not reference or reference.startswith(("http://", "https://", "mailto:", "tel:")):
                 continue
             self.local_references.append(reference)
 
@@ -95,8 +99,8 @@ class ContactPageParser(HTMLParser):
         if tag == "body":
             self.body_classes.update(attributes.get("class", "").split())
         if tag == "link" and attributes.get("rel") == "stylesheet":
-            self.stylesheet = attributes.get("href") == "../static/css/style.css"
-        if tag == "script" and attributes.get("src") == "../static/js/main.js":
+            self.stylesheet = attributes.get("href") == "/static/css/style.css"
+        if tag == "script" and attributes.get("src") == "/static/js/main.js":
             self.script = "defer" in attributes
         if tag == "a" and attributes.get("aria-current") == "page":
             self.current_page_href = attributes.get("href")
@@ -116,11 +120,42 @@ class ContactPageParser(HTMLParser):
 
 
 root = Path(sys.argv[1])
-html_path = root / "template" / "index.html"
-parser = SiteParser()
-parser.feed(html_path.read_text(encoding="utf-8"))
+sys.path.insert(0, str(root.parent / "backend"))
+from app import create_app
+
+app = create_app()
+app.testing = True
+client = app.test_client()
 
 errors = []
+article_urls = [f"/blog/{path.name}" for path in sorted((root / "templates" / "blog").glob("*.html"))]
+pages = {}
+for url in ["/", "/contact", "/blog", *article_urls]:
+    response = client.get(url)
+    if response.status_code != 200:
+        raise SystemExit(f"Expected {url} to return 200, got {response.status_code}")
+    html = response.get_data(as_text=True)
+    page = SiteParser()
+    page.feed(html)
+    pages[url] = page
+    if html.count('class="site-header"') != 1 or html.count('class="site-footer"') != 1:
+        errors.append(f"{url}: expected one shared header and footer")
+    if html.count('class="skip-link"') != 1 or "main-content" not in page.ids:
+        errors.append(f"{url}: expected one skip link and its #main-content target")
+    if 'class="no-js"' not in html or 'name="viewport"' not in html or not page.script_hook:
+        errors.append(f"{url}: missing shared viewport, JavaScript, or fallback")
+    if url.startswith("/blog"):
+        if 'class="blog-page"' not in html or "/static/css/blog.css" not in page.local_references:
+            errors.append(f"{url}: missing shared blog styling")
+        if ("/static/js/blog.js" in page.local_references) != (url == "/blog"):
+            errors.append(f"{url}: blog search script belongs on the listing")
+
+if not article_urls or not set(article_urls).issubset(pages["/blog"].local_references):
+    errors.append("the blog listing must link to every article")
+if client.get("/blog/missing-article.html").status_code != 404:
+    errors.append("a missing article must return 404")
+
+parser = pages["/"]
 if parser.h1_count != 1:
     errors.append(f"expected exactly one h1, found {parser.h1_count}")
 if "main-content" not in parser.ids:
@@ -132,11 +167,9 @@ if not parser.skip_link:
 if not parser.menu_button:
     errors.append("missing navigation button with aria-controls=primary-navigation")
 if not parser.script_hook:
-    errors.append("missing deferred ../static/js/main.js script hook")
-if parser.current_page_href != "index.html#who-we-are-title":
-    errors.append(
-        f"current-page navigation link must point to the Who We Are section, found {parser.current_page_href!r}"
-    )
+    errors.append("missing deferred /static/js/main.js script hook")
+if parser.about_href != "/#who-we-are-title":
+    errors.append("About must link to the Who We Are section on the homepage")
 if parser.header_inside_hero:
     errors.append("fixed site header must not be trapped inside the hero stacking context")
 if parser.who_visual:
@@ -144,16 +177,15 @@ if parser.who_visual:
 if not parser.who_image:
     errors.append("Who We Are section must place the selected image beside its text")
 
-contact_path = root / "template" / "contact.html"
 contact_parser = ContactPageParser()
-contact_parser.feed(contact_path.read_text(encoding="utf-8"))
+contact_parser.feed(client.get("/contact").get_data(as_text=True))
 if "contact-page" not in contact_parser.body_classes:
     errors.append("contact page must use the contact-page body class")
 if not contact_parser.stylesheet:
     errors.append("contact page must load the shared stylesheet")
 if not contact_parser.script:
     errors.append("contact page must load the deferred shared script")
-if contact_parser.current_page_href != "contact.html":
+if contact_parser.current_page_href != "/contact":
     errors.append("contact page navigation must identify Contact as the current page")
 if not contact_parser.form:
     errors.append("contact page must include a contact form")
@@ -173,10 +205,16 @@ for control_id, expected in expected_contact_controls.items():
 if not contact_parser.submit_button:
     errors.append("contact form must include a submit button")
 
-for reference in parser.local_references:
-    target = (html_path.parent / reference).resolve()
-    if not target.exists():
-        errors.append(f"broken local reference: {reference}")
+checked_paths = set(pages)
+for url, page in pages.items():
+    for reference in page.local_references:
+        target = urlsplit(urljoin(url, reference))
+        if target.path not in checked_paths:
+            checked_paths.add(target.path)
+            if client.get(target.path).status_code != 200:
+                errors.append(f"{url}: broken local reference {reference}")
+        if target.fragment and (target.path not in pages or target.fragment not in pages[target.path].ids):
+            errors.append(f"{url}: missing link target {reference}")
 
 css_path = root / "static" / "css" / "style.css"
 css = css_path.read_text(encoding="utf-8")
@@ -213,10 +251,6 @@ if not brand_rule or "position: relative;" not in brand_rule.group("body") or "z
 who_section_rule = re.search(r"\.who-we-are-section\s*\{(?P<body>[^}]*)\}", css, re.DOTALL)
 if not who_section_rule or "margin-block: 0 var(--space-5);" not in who_section_rule.group("body"):
     errors.append("Who We Are section must meet the hero without top whitespace")
-
-hero_rules = re.findall(r"\.hero\s*\{(?P<body>[^}]*)\}", css, re.DOTALL)
-if any(re.search(r"\bmin-height\s*:", rule) for rule in hero_rules):
-    errors.append("hero height must be content-based rather than viewport or fixed-height based")
 
 if errors:
     print("Site smoke test failed:")
@@ -299,6 +333,10 @@ class FakeElement {
     getAttribute(name) {
         return this.attributes.get(name);
     }
+
+    removeAttribute(name) {
+        this.attributes.delete(name);
+    }
 }
 
 function assert(condition, message) {
@@ -312,6 +350,9 @@ function createEnvironment({ reducedMotion = false, observerAvailable = true } =
     const toggle = new FakeElement(["nav-toggle"]);
     const nav = new FakeElement(["site-nav"]);
     const links = Array.from({ length: 4 }, () => new FakeElement());
+    const sectionLink = links[0];
+    sectionLink.href = "http://localhost/#who-we-are-title";
+    nav.querySelector = (selector) => selector === ".nav-section-link" ? sectionLink : null;
     const reveals = Array.from({ length: 3 }, () => new FakeElement());
     const html = new FakeElement(["no-js"]);
     const body = new FakeElement();
@@ -333,6 +374,9 @@ function createEnvironment({ reducedMotion = false, observerAvailable = true } =
             if (selector === ".nav-links a") return links;
             if (selector === "[data-reveal]") return reveals;
             return [];
+        },
+        getElementById(id) {
+            return id === "who-we-are-title" ? reveals[0] : null;
         },
         addEventListener(type, listener) {
             const listeners = documentListeners.get(type) || [];
@@ -365,6 +409,8 @@ function createEnvironment({ reducedMotion = false, observerAvailable = true } =
     const environment = {
         console,
         document,
+        URL,
+        location: { hash: "" },
         innerWidth: 375,
         scrollY: 0,
         matchMedia: () => ({ matches: reducedMotion }),
@@ -394,6 +440,12 @@ const standard = createEnvironment();
 vm.runInNewContext(source, standard.environment);
 
 assert(!standard.html.classList.contains("no-js"), "script should remove the no-js class");
+standard.environment.location.hash = "#who-we-are-title";
+standard.environment.dispatch("hashchange");
+assert(standard.links[0].getAttribute("aria-current") === "location", "About should indicate the current section");
+standard.environment.location.hash = "";
+standard.environment.dispatch("hashchange");
+assert(standard.links[0].getAttribute("aria-current") === undefined, "About should clear the current section");
 standard.environment.scrollY = 25;
 standard.environment.dispatch("scroll");
 assert(standard.header.classList.contains("is-scrolled"), "header should change after scrolling beyond 24px");

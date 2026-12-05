@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="{% block description %}{% endblock %}">
+        <meta name="theme-color" content="{% block theme_color %}#07111f{% endblock %}">
+        <title>{% block title %}Marvtech{% endblock %}</title>
+        <link rel="stylesheet"
+              href="{{ url_for('static', filename='css/style.css') }}">
+        <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+        {% block extra_head %}{% endblock %}
+    </head>
+    <body class="{% block body_class %}{% endblock %}">
+        <a class="skip-link" href="#main-content">Skip to main content</a>
+        <header class="site-header">
+            <a class="site-brand" href="{{ url_for('routes.home') }}" aria-label="Marvtech home">
+                <img src="{{ url_for('static', filename='image/logo.png') }}" width="1536" height="576" alt="" />
+                <span>MARVTECH</span>
+            </a>
+            <button class="nav-toggle"
+                    type="button"
+                    aria-controls="primary-navigation"
+                    aria-expanded="false"
+                    aria-label="Open navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav class="site-nav"
+                 id="primary-navigation"
+                 aria-label="Primary navigation">
+                <div class="nav-links">
+                    <a class="nav-section-link" href="{{ url_for('routes.home', _anchor='who-we-are-title') }}">About</a>
+                    <a href="{{ url_for('routes.contact') }}"{% if request.endpoint == 'routes.contact' %} class="active" aria-current="page"{% endif %}>Contact</a>
+                    <a href="{{ url_for('routes.blog') }}"{% if request.endpoint in ('routes.blog', 'routes.blog_article') %} class="active"{% endif %}{% if request.endpoint == 'routes.blog' %} aria-current="page"{% endif %}>Blog</a>
+                </div>
+            </nav>
+        </header>
+        {% block content %}{% endblock %}
+        <footer class="site-footer">
+            <div class="footer-brand">
+                <img src="{{ url_for('static', filename='image/logo.png') }}"
+                     width="1536"
+                     height="576"
+                     loading="lazy"
+                     decoding="async"
+                     alt="Marvtech logo" />
+                <p>Technology that moves Africa forward.</p>
+            </div>
+            <div class="footer-column">
+                <h2>Quick links</h2>
+                <a href="{{ url_for('routes.home', _anchor='who-we-are-title') }}">About</a>
+                <a href="{{ url_for('routes.home', _anchor='feature-title') }}">Featured gadgets</a>
+                <a href="{{ url_for('routes.blog') }}">Blog</a>
+            </div>
+            <div class="footer-column">
+                <h2>Support</h2>
+                <a href="{{ url_for('routes.contact') }}">Contact</a>
+                <a href="{{ url_for('routes.contact') }}">Delivery &amp; Returns</a>
+                <a href="{{ url_for('routes.contact') }}">FAQs</a>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Marvtech</p>
+            </div>
+        </footer>
+    </body>
+</html>

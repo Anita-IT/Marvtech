@@ -1,0 +1,28 @@
+{% extends "blog-layout.html" %}
+{% block title %}What to check before buying your next phone | Marvtech Blog{% endblock %}
+{% block description %}Choose a phone by checking the features you use every day, its network compatibility, and how long it will receive updates.{% endblock %}
+{% block content %}
+  <main class="blog-main blog-article-main" id="main-content">
+    <article class="blog-article" aria-labelledby="article-title">
+      <header>
+        <p class="blog-meta"><span>Phones &amp; tablets</span><span>1 min read</span></p>
+        <h1 id="article-title">What to check before buying your next phone</h1>
+      </header>
+
+      <figure class="blog-image blog-article-image">
+        <img src="{{ url_for('static', filename='image/phone2.jpg') }}" width="507" height="704" alt="Blue foldable smartphone shown partly open" />
+      </figure>
+
+      <div class="blog-article-body">
+        <h2>Start with your everyday use</h2>
+        <p>Start with the things you do most. If you shoot lots of video, compare real camera samples and check how much storage those videos take. If you’re away from an outlet for most of the day, look for battery reviews that reflect how you use your phone.</p>
+
+        <h2>Check compatibility and updates</h2>
+        <p>Before paying, check that the exact model works with your network and confirm its remaining software support. If you’re buying used, check battery health and make sure the previous owner has removed their account.</p>
+
+        <h2>Compare the total cost</h2>
+        <p>Compare prices for the same storage size and condition. If you’re buying used, ask about repairs, the return policy, and what comes in the box. A cheaper listing may cost more once you add a charger or replace a worn battery.</p>
+      </div>
+    </article>
+  </main>
+{% endblock %}

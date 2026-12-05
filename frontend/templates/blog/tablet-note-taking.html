@@ -1,0 +1,28 @@
+{% extends "blog-layout.html" %}
+{% block title %}Set up your tablet for better note taking | Marvtech Blog{% endblock %}
+{% block description %}Set up a tablet for note taking with a compatible stylus, a simple folder structure, and a reliable way to export your work.{% endblock %}
+{% block content %}
+  <main class="blog-main blog-article-main" id="main-content">
+    <article class="blog-article" aria-labelledby="article-title">
+      <header>
+        <p class="blog-meta"><span>Phones &amp; tablets</span><span>1 min read</span></p>
+        <h1 id="article-title">Set up your tablet for better note taking</h1>
+      </header>
+
+      <figure class="blog-image blog-article-image">
+        <img src="{{ url_for('static', filename='image/ipad2.jpg') }}" width="736" height="981" alt="Pink iPad with a stylus" decoding="async" />
+      </figure>
+
+      <div class="blog-article-body">
+        <h2>Check stylus and app compatibility</h2>
+        <p>Before buying a stylus, confirm that it works with your exact tablet model. Then pick a notes app that can export your files in a format you can open elsewhere, such as PDF.</p>
+
+        <h2>Make notes easy to find and back up</h2>
+        <p>Organize notes by subject or project and put the date in each title. If you use cloud sync, check from another device that your notes have synced. Keep an export of anything you can’t afford to lose.</p>
+
+        <h2>Try your setup with a real task</h2>
+        <p>Before relying on your setup in class or a meeting, take a page of sample notes and export it. Open the export on another device to confirm that handwritten marks and any images come through clearly.</p>
+      </div>
+    </article>
+  </main>
+{% endblock %}
