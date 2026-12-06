@@ -28,9 +28,11 @@ if (sectionLink) {
     window.addEventListener("hashchange", updateCurrentSection);
 }
 
-function setHeaderState() {
+function updateScrollState() {
+    const isScrolled = window.scrollY > 24;
+    root.classList.toggle("is-scrolled", isScrolled);
     if (!header) return;
-    header.classList.toggle("is-scrolled", window.scrollY > 24);
+    header.classList.toggle("is-scrolled", isScrolled);
 }
 
 function setMenuState(open) {
@@ -77,12 +79,12 @@ window.addEventListener("scroll", () => {
     scrollFramePending = true;
 
     window.requestAnimationFrame(() => {
-        setHeaderState();
+        updateScrollState();
         scrollFramePending = false;
     });
 }, { passive: true });
 
-setHeaderState();
+updateScrollState();
 
 document.querySelectorAll(".feature-item").forEach((item) => {
     item.addEventListener("pointermove", (event) => {

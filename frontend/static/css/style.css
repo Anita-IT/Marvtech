@@ -790,7 +790,13 @@ a {
   min-width: 0;
 }
 
+html:not(.no-js, .is-scrolled) .who-we-are-content {
+  --reveal-opacity: 0;
+  --reveal-end-offset: 1.75rem;
+}
+
 .who-we-are-heading {
+  --reveal-end-offset: 0px;
   --reveal-offset: 0px;
   margin-bottom: var(--space-4);
   text-align: center;
@@ -1064,8 +1070,9 @@ html:not(.no-js) [data-reveal] {
 }
 
 html:not(.no-js) [data-reveal].is-visible {
-  opacity: 1;
-  transform: translate3d(0, 0, 0) rotate(var(--reveal-rotate, 0deg));
+  opacity: var(--reveal-opacity, 1);
+  transform: translate3d(0, var(--reveal-end-offset, 0px), 0)
+    rotate(var(--reveal-rotate, 0deg));
 }
 
 .who-we-are-card:nth-child(2),
@@ -1304,6 +1311,15 @@ html:not(.no-js) [data-reveal].is-visible {
     justify-self: center;
   }
 
+  .hero-eyebrow {
+    justify-content: center;
+    padding-inline: 0.8rem;
+  }
+
+  .hero-eyebrow-dot {
+    margin-inline: 0;
+  }
+
   .hero-content h1 {
     font-size: clamp(2rem, 11.5vw, 4.4rem);
   }
@@ -1317,6 +1333,7 @@ html:not(.no-js) [data-reveal].is-visible {
     filter: blur(2px) saturate(0.7);
     grid-row: 1;
     justify-self: end;
+    margin-block-end: clamp(-2.75rem, -10vw, -1.75rem);
     position: static;
     width: clamp(5rem, 30vw, 9rem);
   }
@@ -1334,7 +1351,12 @@ html:not(.no-js) [data-reveal].is-visible {
   }
 
   .who-we-are-section {
-    padding-block: var(--space-4);
+    padding-block: var(--space-2) var(--space-4);
+  }
+
+  .who-we-are-image {
+    max-width: 22rem;
+    width: 100%;
   }
 
   .why-choose-us-section {
@@ -1372,6 +1394,43 @@ html:not(.no-js) [data-reveal].is-visible {
     align-items: flex-start;
     flex-direction: column;
     gap: var(--space-1);
+  }
+}
+
+@media (max-width: 400px) and (max-height: 700px) {
+  .hero {
+    padding-block: clamp(6rem, 16svh, 6.75rem) 2.75rem;
+  }
+
+  .hero-content {
+    grid-row: 1;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(1.75rem, 10vw, 2.35rem);
+  }
+
+  .hero-description {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-top: 0.75rem;
+  }
+
+  .hero-decor-top-right {
+    grid-row: auto;
+    margin-block-end: 0;
+    position: absolute;
+    right: 1.25rem;
+    top: 4.75rem;
+    width: clamp(4rem, 22vw, 5.25rem);
+  }
+
+  .hero-decor-bottom-left {
+    bottom: -3.75rem;
+  }
+
+  .who-we-are-image {
+    max-width: clamp(10rem, calc(100svh - 24rem), 17rem);
   }
 }
 
@@ -1438,7 +1497,7 @@ html:not(.no-js) [data-reveal].is-visible {
 
   html:not(.no-js) [data-reveal],
   html:not(.no-js) [data-reveal].is-visible {
-    opacity: 1;
+    opacity: var(--reveal-opacity, 1);
     transform: rotate(var(--reveal-rotate, 0deg));
   }
 }
