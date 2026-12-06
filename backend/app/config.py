@@ -11,4 +11,4 @@ class Config:
 
     CONTACT_EMAIL_FROM = os.getenv("CONTACT_EMAIL_FROM")
 
-    CONTACT_EMAIL_TO = os.getenv("CONTACT_EMAIL_FROM")
+    CONTACT_EMAIL_TO = os.getenv("CONTACT_EMAIL_TO")
