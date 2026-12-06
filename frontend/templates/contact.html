@@ -2,13 +2,11 @@
 {% block title %}Contact | Marvtech{% endblock %}
 {% block description %}Contact Marvtech for reliable gadgets and practical technology solutions.{% endblock %}
 {% block body_class %}contact-page{% endblock %}
+{% block extra_head %}
+  <script src="{{ url_for('static', filename='js/contact.js') }}" defer></script>
+{% endblock %}
 {% block content %}
-  {% for message in get_flashed_messages(category_filter=["success"]) %}
-    <p role="status">{{ message }}</p>
-  {% endfor %}
-  {% if error %}
-    <p role="alert">{{ error }}</p>
-  {% endif %}
+  {% set success_messages = get_flashed_messages(category_filter=["success"]) %}
   <main class="contact-main" id="main-content">
     <section class="contact-panel" aria-labelledby="contact-title" data-reveal>
       <div class="contact-intro">
@@ -18,6 +16,27 @@
       <form class="contact-form"
             method="post"
             action="{{ url_for("routes.contact") }}">
+        {% if error or success_messages %}
+          <div class="contact-notice contact-notice--{{ 'error' if error else 'success' }}"
+               role="{{ 'alert' if error else 'status' }}"
+               data-contact-feedback>
+            <span class="contact-notice__icon" aria-hidden="true">{{ '!' if error else '✓' }}</span>
+            <div>
+              <strong id="contact-feedback-title">
+                {{ (error_title | default("Check your details")) if error else "Message sent" }}
+              </strong>
+              <div id="contact-feedback-description">
+                {% if error %}
+                  <p>{{ error }}</p>
+                {% else %}
+                  {% for message in success_messages %}
+                    <p>{{ message }}</p>
+                  {% endfor %}
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        {% endif %}
         <div class="contact-form-grid">
           <div class="form-field">
             <label for="full-name">Full name <span aria-hidden="true">*</span></label>
@@ -65,5 +84,14 @@
         <button class="contact-submit" type="submit">Send message</button>
       </form>
     </section>
+    {% if error or success_messages %}
+      <dialog class="contact-dialog"
+              aria-labelledby="contact-feedback-title"
+              aria-describedby="contact-feedback-description">
+        <form class="contact-dialog__actions" method="dialog">
+          <button class="contact-submit" type="submit" autofocus>{{ "Back to form" if error else "Done" }}</button>
+        </form>
+      </dialog>
+    {% endif %}
   </main>
 {% endblock %}

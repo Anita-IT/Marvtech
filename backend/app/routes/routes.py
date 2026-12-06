@@ -18,10 +18,13 @@ def contact():
         if error:
             return render_template("contact.html", error=error), 400
 
+        contact_email_from = current_app.config["CONTACT_EMAIL_FROM"]
+        contact_email_to = current_app.config["CONTACT_EMAIL_TO"]
+
         email = build_contact_email(
             fields,
-            "onboarding@resend.dev",  # From: Resend's test sender
-            "delivered@resend.dev",   # To: Resend's simulated inbox
+            contact_email_from,  # From: Resend's test sender
+            contact_email_to,   # To: Resend's simulated inbox
         )
 
         api_key = current_app.config["RESEND_API_KEY"]
@@ -32,10 +35,11 @@ def contact():
             current_app.logger.warning("Contact email failed: %s", type(exc).__name__)
             return render_template(
                 "contact.html",
-                error="We couldn't confirm that your message was sent, Please try again later."
+                error="We couldn't confirm that your message was sent. Please try again later.",
+                error_title="Delivery unavailable",
             ), 502
 
-        flash("Thanks, your message was sent", "success")
+        flash("Thanks for reaching out. We'll reply to the email address you provided.", "success")
         return redirect(url_for("routes.contact"), code=303)
 
 
