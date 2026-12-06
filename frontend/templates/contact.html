@@ -3,6 +3,9 @@
 {% block description %}Contact Marvtech for reliable gadgets and practical technology solutions.{% endblock %}
 {% block body_class %}contact-page{% endblock %}
 {% block content %}
+  {% for message in get_flashed_messages(category_filter=["success"]) %}
+    <p role="status">{{ message }}</p>
+  {% endfor %}
   {% if error %}
     <p role="alert">{{ error }}</p>
   {% endif %}

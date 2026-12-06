@@ -1,6 +1,7 @@
-from flask import Blueprint, abort, render_template, request
+from flask import Blueprint, abort, render_template, request, current_app, flash, redirect, url_for
 from jinja2 import TemplateNotFound
 from app.validators.contact import validate_contact_form
+from app.services.contact_email import build_contact_email, send_contact_email
 
 routes_bp = Blueprint("routes", __name__)
 
@@ -16,6 +17,26 @@ def contact():
 
         if error:
             return render_template("contact.html", error=error), 400
+
+        email = build_contact_email(
+            fields,
+            "onboarding@resend.dev",  # From: Resend's test sender
+            "delivered@resend.dev",   # To: Resend's simulated inbox
+        )
+
+        api_key = current_app.config["RESEND_API_KEY"]
+
+        try:
+            send_contact_email(email, api_key)
+        except OSError as exc:
+            current_app.logger.warning("Contact email failed: %s", type(exc).__name__)
+            return render_template(
+                "contact.html",
+                error="We couldn't confirm that your message was sent, Please try again later."
+            ), 502
+
+        flash("Thanks, your message was sent", "success")
+        return redirect(url_for("routes.contact"), code=303)
 
 
     return render_template('contact.html'), 200
