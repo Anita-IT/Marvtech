@@ -34,6 +34,7 @@
     --duration-reveal: 650ms;
     --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
     --container: 1180px;
+    --hero-min-height: 52rem;
 }
 
 *,
@@ -436,7 +437,7 @@ a {
     transform: translateY(-0.45rem) rotate(-45deg);
 }
 .hero {
-    min-height: 42rem;
+    min-height: var(--hero-min-height);
 }
 .hero-content {
     max-width: 52rem;
@@ -616,11 +617,12 @@ a {
 }
 
 .who-we-are-section {
+    --who-we-are-padding: var(--space-5);
     background: var(--color-white);
     color: var(--color-text);
-    margin-block: 0 var(--space-5);
+    margin-block-end: var(--space-5);
     overflow: hidden;
-    padding-block: var(--space-5);
+    padding-block: max(var(--who-we-are-padding), calc(100svh - var(--hero-min-height))) var(--who-we-are-padding);
 }
 
 .who-we-are-section .section-eyebrow {
@@ -1181,7 +1183,7 @@ html:not(.no-js) [data-reveal].is-visible {
     }
 
     .who-we-are-section {
-        padding-block: var(--space-4);
+        --who-we-are-padding: var(--space-4);
     }
 
     .why-choose-us-section {
