@@ -252,8 +252,16 @@ who_section_rule = re.search(r"\.who-we-are-section\s*\{(?P<body>[^}]*)\}", css,
 who_section_css = who_section_rule.group("body") if who_section_rule else ""
 if not re.search(r"\bmargin-block-end\s*:\s*var\(--space-5\)\s*;", who_section_css):
     errors.append("Who We Are section must keep its spacing below the section")
-if not re.search(r"\bpadding-block\s*:\s*max\([^;]*100svh\s*-\s*var\(--hero-min-height\)", who_section_css):
-    errors.append("Who We Are top padding must account for the viewport and hero height")
+if not re.search(r"\bpadding-block\s*:\s*var\(--space-5\)\s*;", who_section_css):
+    errors.append("Who We Are section must use the shared vertical spacing")
+
+desktop_heading_rule = re.search(
+    r"@media\s*\(min-width\s*:\s*769px\)\s*\{\s*\.who-we-are-heading\s*\{(?P<body>[^}]*)\}",
+    css,
+)
+desktop_heading_css = desktop_heading_rule.group("body") if desktop_heading_rule else ""
+if not re.search(r"\bpadding-block-start\s*:\s*var\(--space-6\)\s*;", desktop_heading_css):
+    errors.append("Who We Are heading must have extra top padding on desktop")
 
 if errors:
     print("Site smoke test failed:")
