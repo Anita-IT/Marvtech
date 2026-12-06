@@ -796,6 +796,12 @@ a {
   text-align: center;
 }
 
+@media (min-width: 769px) {
+  .who-we-are-heading {
+    padding-block-start: var(--space-6);
+  }
+}
+
 #who-we-are-title,
 #feature-title {
   scroll-margin-block-start: 6rem;
