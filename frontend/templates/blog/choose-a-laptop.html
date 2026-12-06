@@ -1,0 +1,28 @@
+{% extends "blog-layout.html" %}
+{% block title %}How to choose a laptop for work or school | Marvtech Blog{% endblock %}
+{% block description %}Pick a laptop for work or school by starting with your apps, then comparing portability and setup costs.{% endblock %}
+{% block content %}
+  <main class="blog-main blog-article-main" id="main-content">
+    <article class="blog-article" aria-labelledby="article-title">
+      <header>
+        <p class="blog-meta"><span>Computing</span><span>1 min read</span></p>
+        <h1 id="article-title">How to choose a laptop for work or school</h1>
+      </header>
+
+      <figure class="blog-image blog-image--laptop blog-image--cutout blog-article-image">
+        <img src="{{ url_for('static', filename='image/floatinglaptop.png') }}" width="466" height="580" alt="Open silver laptop with a red and black screen" decoding="async" />
+      </figure>
+
+      <div class="blog-article-body">
+        <h2>Start with the apps you need</h2>
+        <p>List the apps you’ll use and check their requirements before comparing laptops. Browsing and writing put different demands on a machine than editing video or running design software.</p>
+
+        <h2>Check what it’s like to carry and use</h2>
+        <p>If you carry your laptop daily, compare the weight with the charger included. Check the keyboard, ports, and screen size too. Those details can matter as much as the processor when you’re using the machine every day.</p>
+
+        <h2>Check what you’ll need to buy separately</h2>
+        <p>List what you plan to connect, such as an external screen, a projector, or a storage drive. Look for the right ports on the exact model. If you’ll need a hub, adapter, or extra charger, include it in your comparison.</p>
+      </div>
+    </article>
+  </main>
+{% endblock %}

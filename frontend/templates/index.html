@@ -1,0 +1,196 @@
+{% extends "base.html" %}
+{% block title %}Marvtech | Technology That Moves Africa Forward{% endblock %}
+{% block description %}Marvtech connects people and businesses with reliable gadgets, practical technology, and smarter digital solutions.{% endblock %}
+{% block content %}
+  <main id="main-content">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-decor hero-decor-top-right"
+           src="{{ url_for('static', filename='image/laptop.png') }}"
+           width="600"
+           height="600"
+           alt=""
+           aria-hidden="true" />
+      <img class="hero-decor hero-decor-bottom-left"
+           src="{{ url_for('static', filename='image/airpods.png') }}"
+           width="425"
+           height="535"
+           alt=""
+           aria-hidden="true" />
+      <div class="hero-content">
+        <p class="hero-eyebrow">
+          <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+          No 1 gadget plug
+        </p>
+        <h1 id="hero-title" aria-label="Shop Smarter, Live Smarter.">
+          Shop
+          <span class="hero-word-rotator" aria-hidden="true">
+            <span><span style="--letter-index: 0">S</span><span style="--letter-index: 1">m</span><span style="--letter-index: 2">a</span><span style="--letter-index: 3">r</span><span style="--letter-index: 4">t</span><span style="--letter-index: 5">e</span><span style="--letter-index: 6">r</span><span class="hero-word-comma" style="--letter-index: 7">,</span></span>
+            <span><span style="--letter-index: 0">P</span><span style="--letter-index: 1">r</span><span style="--letter-index: 2">e</span><span style="--letter-index: 3">m</span><span style="--letter-index: 4">i</span><span style="--letter-index: 5">u</span><span style="--letter-index: 6">m</span><span class="hero-word-comma" style="--letter-index: 6">,</span></span>
+          </span> Live Smarter.
+        </h1>
+        <p class="hero-description">Marvtech connects people and businesses with reliable gadgets, practical technology, and smarter digital solutions.</p>
+      </div>
+    </section>
+    <section class="who-we-are-section" aria-labelledby="who-we-are-title">
+      <div class="who-we-are-layout">
+        <img class="who-we-are-image"
+             src="{{ url_for('static', filename='image/removed background.png') }}"
+             width="600"
+             height="600"
+             loading="lazy"
+             decoding="async"
+             alt="Marvtech representatives discussing technology solutions"
+             data-reveal />
+        <div class="who-we-are-content">
+          <div class="who-we-are-heading" data-reveal>
+            <h2 class="section-eyebrow" id="who-we-are-title">WHO WE ARE</h2>
+          </div>
+          <div class="who-we-are-grid">
+            <article class="who-we-are-card" data-reveal>
+              <span class="who-we-are-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+                  <rect x="3" y="7" width="18" height="13" rx="2" />
+                  <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18M10 12v2h4v-2" />
+                </svg>
+              </span>
+              <div>
+                <h3>What does our business do?</h3>
+                <p>We connect people and businesses with dependable gadgets and practical technology solutions.</p>
+              </div>
+            </article>
+            <article class="who-we-are-card" data-reveal>
+              <span class="who-we-are-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+                  <rect x="3" y="3" width="12" height="16" rx="2" />
+                  <path d="M7 16h4M18 7h3v14h-8v-2" />
+                </svg>
+              </span>
+              <div>
+                <h3>What gadgets do we specialize in?</h3>
+                <p>Our focus includes smartphones, laptops, audio devices, gaming products, and everyday tech accessories.</p>
+              </div>
+            </article>
+            <article class="who-we-are-card" data-reveal>
+              <span class="who-we-are-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+                  <circle cx="9" cy="8" r="3" />
+                  <path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5.5a3 3 0 0 1 0 5.8M18 14a5 5 0 0 1 3 4.6V20" />
+                </svg>
+              </span>
+              <div>
+                <h3>Who are our target customers?</h3>
+                <p>We serve individuals, families, professionals, students, and growing businesses looking for useful technology.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="why-choose-us-section" aria-labelledby="why-choose-us-title">
+      <div class="section-heading" data-reveal>
+        <h2 class="section-eyebrow" id="why-choose-us-title">WHY CHOOSE US</h2>
+      </div>
+      <div class="why-choose-us-grid">
+        <article class="why-choose-us-card" data-reveal>
+          <img src="{{ url_for('static', filename='image/jbl3.jpg') }}"
+               width="736"
+               height="1008"
+               loading="lazy"
+               decoding="async"
+               alt="Red JBL wireless headphones" />
+          <h3>Quality products</h3>
+          <p>We carefully select dependable gadgets that deliver value and lasting performance.</p>
+        </article>
+        <article class="why-choose-us-card" data-reveal>
+          <img src="{{ url_for('static', filename='image/delivery.jpg') }}"
+               width="1080"
+               height="720"
+               loading="lazy"
+               decoding="async"
+               alt="Delivery van loaded with packages" />
+          <h3>Fast delivery</h3>
+          <p>We help you get the technology you need quickly and reliably.</p>
+        </article>
+        <article class="why-choose-us-card" data-reveal>
+          <img src="{{ url_for('static', filename='image/call.png') }}"
+               width="480"
+               height="600"
+               loading="lazy"
+               decoding="async"
+               alt="Customer speaking on a smartphone" />
+          <h3>Customer support</h3>
+          <p>Our team is available to guide you and make your experience easier.</p>
+        </article>
+        <article class="why-choose-us-card" data-reveal>
+          <img src="{{ url_for('static', filename='image/support.jpg') }}"
+               width="1200"
+               height="1200"
+               loading="lazy"
+               decoding="async"
+               alt="Delivery worker holding a securely sealed package" />
+          <h3>Secure shipping</h3>
+          <p>We handle your order with care from checkout to delivery.</p>
+        </article>
+      </div>
+    </section>
+    <section class="feature-section" aria-labelledby="feature-title">
+      <div class="feature-content" data-reveal>
+        <h2 id="feature-title">Technology for everyday progress.</h2>
+        <p>We make useful technology easier to discover, understand, and use in everyday life and business.</p>
+      </div>
+      <div class="feature-products" aria-label="Featured gadgets">
+        <div class="feature-item feature-item-one" data-reveal>
+          <img class="feature-image"
+               src="{{ url_for('static', filename='image/phone.jpg') }}"
+               width="736"
+               height="981"
+               loading="lazy"
+               decoding="async"
+               alt="Pink Apple iPad with stylus" />
+        </div>
+        <div class="feature-item feature-item-two" data-reveal>
+          <img class="feature-image"
+               src="{{ url_for('static', filename='image/smartwatch1.jpg') }}"
+               width="507"
+               height="704"
+               loading="lazy"
+               decoding="async"
+               alt="Blue Samsung foldable smartphone" />
+        </div>
+        <div class="feature-item feature-item-three" data-reveal>
+          <img class="feature-image"
+               src="{{ url_for('static', filename='image/playstation.jpg') }}"
+               width="736"
+               height="1008"
+               loading="lazy"
+               decoding="async"
+               alt="Red JBL wireless headphones" />
+        </div>
+        <div class="feature-item feature-item-four" data-reveal>
+          <img class="feature-image"
+               src="{{ url_for('static', filename='image/jbl1.jpg') }}"
+               width="1000"
+               height="1500"
+               loading="lazy"
+               decoding="async"
+               alt="PlayStation 4 console and controller" />
+        </div>
+      </div>
+    </section>
+  </main>
+{% endblock %}
