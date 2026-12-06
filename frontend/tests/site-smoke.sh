@@ -249,8 +249,11 @@ if not brand_rule or "position: relative;" not in brand_rule.group("body") or "z
     errors.append("site brand must remain above the open mobile navigation panel")
 
 who_section_rule = re.search(r"\.who-we-are-section\s*\{(?P<body>[^}]*)\}", css, re.DOTALL)
-if not who_section_rule or "margin-block: 0 var(--space-5);" not in who_section_rule.group("body"):
-    errors.append("Who We Are section must meet the hero without top whitespace")
+who_section_css = who_section_rule.group("body") if who_section_rule else ""
+if not re.search(r"\bmargin-block-end\s*:\s*var\(--space-5\)\s*;", who_section_css):
+    errors.append("Who We Are section must keep its spacing below the section")
+if not re.search(r"\bpadding-block\s*:\s*max\([^;]*100svh\s*-\s*var\(--hero-min-height\)", who_section_css):
+    errors.append("Who We Are top padding must account for the viewport and hero height")
 
 if errors:
     print("Site smoke test failed:")
