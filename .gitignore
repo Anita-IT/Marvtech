@@ -1,2 +1,15 @@
+# Python cache
 __pycache__/
-/backend/.env
+*.pyc
+
+# Virtual environments
+.venv/
+venv/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Testing cache
+.pytest_cache/
