@@ -5,6 +5,10 @@ from app.services.contact_email import build_contact_email, send_contact_email
 
 routes_bp = Blueprint("routes", __name__)
 
+@routes_bp.get("/health")
+def health():
+    return {"status": "ok"}, 200
+
 @routes_bp.route("/", methods=["GET"])
 def home():
     return render_template('index.html'), 200
