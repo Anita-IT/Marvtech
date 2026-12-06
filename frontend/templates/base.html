@@ -40,12 +40,15 @@
         {% block content %}{% endblock %}
         <footer class="site-footer">
             <div class="footer-brand">
-                <img src="{{ url_for('static', filename='image/logo.png') }}"
-                     width="1536"
-                     height="576"
-                     loading="lazy"
-                     decoding="async"
-                     alt="Marvtech logo" />
+                <a class="site-brand" href="{{ url_for('routes.home') }}" aria-label="Marvtech home">
+                    <img src="{{ url_for('static', filename='image/logo.png') }}"
+                         width="1536"
+                         height="576"
+                         loading="lazy"
+                         decoding="async"
+                         alt="" />
+                    <span>MARVTECH</span>
+                </a>
                 <p>Technology that moves Africa forward.</p>
             </div>
             <div class="footer-column">
