@@ -587,14 +587,17 @@ a {
     inset 0 -2px 6px rgba(110, 195, 233, 0.24),
     0 3px 12px rgba(5, 9, 20, 0.4);
   color: var(--color-white);
-  display: inline-flex;
+  display: inline-grid;
   font-size: clamp(0.75rem, 1.5vw, 0.95rem);
   font-weight: 700;
   gap: 0.55rem;
+  grid-template-columns: 0.75rem minmax(0, max-content);
+  justify-content: center;
   letter-spacing: 0.035em;
+  line-height: 1.4;
   margin-bottom: 0.75rem;
-  padding: 0.35rem 0.9rem 0.35rem 0.55rem;
-  white-space: nowrap;
+  max-width: 100%;
+  padding: 0.4rem 0.9rem;
 }
 
 .hero-eyebrow-dot {
@@ -608,9 +611,12 @@ a {
   box-shadow:
     0 0 0 0.2rem rgba(217, 130, 112, 0.12),
     0 0 0.65rem rgba(217, 130, 112, 0.5);
-  flex: 0 0 0.75rem;
   height: 0.75rem;
-  margin-inline: 0.2rem;
+}
+
+.hero-eyebrow-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .hero-content h1 {
@@ -1309,15 +1315,6 @@ html:not(.no-js) [data-reveal].is-visible {
   .hero-content {
     grid-row: 2;
     justify-self: center;
-  }
-
-  .hero-eyebrow {
-    justify-content: center;
-    padding-inline: 0.8rem;
-  }
-
-  .hero-eyebrow-dot {
-    margin-inline: 0;
   }
 
   .hero-content h1 {
