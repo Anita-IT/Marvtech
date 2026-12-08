@@ -1,11 +1,12 @@
 {% extends "blog-layout.html" %}
+{% from "_blog-meta.html" import post_meta %}
 {% block title %}What to check before buying your next phone | Marvtech Blog{% endblock %}
 {% block description %}Choose a phone by checking the features you use every day, its network compatibility, and how long it will receive updates.{% endblock %}
 {% block content %}
   <main class="blog-main blog-article-main" id="main-content">
     <article class="blog-article" aria-labelledby="article-title">
       <header>
-        <p class="blog-meta"><span>Phones &amp; tablets</span><span>1 min read</span></p>
+        {{ post_meta("Phones & tablets", published_on) }}
         <h1 id="article-title">What to check before buying your next phone</h1>
       </header>
 
@@ -24,5 +25,6 @@
         <p>Compare prices for the same storage size and condition. If you’re buying used, ask about repairs, the return policy, and what comes in the box. A cheaper listing may cost more once you add a charger or replace a worn battery.</p>
       </div>
     </article>
+    {% include "_blog-comments.html" %}
   </main>
 {% endblock %}

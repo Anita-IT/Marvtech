@@ -1,4 +1,5 @@
 {% extends "blog-layout.html" %}
+{% from "_blog-meta.html" import post_meta, comment_label %}
 {% block title %}Blog | Marvtech{% endblock %}
 {% block description %}Browse practical Marvtech guides on phones, laptops, audio, gaming, and everyday tech.{% endblock %}
 {% block extra_head %}
@@ -34,9 +35,11 @@
           <div class="blog-image">
             <img src="{{ url_for('static', filename='image/phone2.jpg') }}" width="507" height="704" alt="Blue foldable smartphone shown partly open" fetchpriority="high" />
           </div>
-          <p class="blog-meta"><span>Phones &amp; tablets</span><span>1 min read</span></p>
+          {{ post_meta("Phones & tablets", post_dates["buying-your-next-phone"]) }}
           <h2 id="buying-your-next-phone">What to check before buying your next phone</h2>
         </a>
+        <a class="blog-comment-count" href="{{ url_for('routes.blog_article', slug='buying-your-next-phone', _anchor='comments') }}"
+           aria-describedby="buying-your-next-phone">{{ comment_label(comment_counts.get("buying-your-next-phone", 0)) }}</a>
       </article>
 
       <article class="blog-post" data-category="audio" data-keywords="JBL wireless Bluetooth noise cancellation noise cancelling earbuds over-ear listening microphone calls comfort commuting travel workout battery charging case">
@@ -44,9 +47,11 @@
           <div class="blog-image blog-image--audio">
             <img src="{{ url_for('static', filename='image/jbl4.jpg') }}" width="736" height="1008" alt="Red JBL wireless headphones" decoding="async" />
           </div>
-          <p class="blog-meta"><span>Audio</span><span>1 min read</span></p>
+          {{ post_meta("Audio", post_dates["earbuds-or-headphones"]) }}
           <h2 id="earbuds-or-headphones">Earbuds or headphones? How to choose</h2>
         </a>
+        <a class="blog-comment-count" href="{{ url_for('routes.blog_article', slug='earbuds-or-headphones', _anchor='comments') }}"
+           aria-describedby="earbuds-or-headphones">{{ comment_label(comment_counts.get("earbuds-or-headphones", 0)) }}</a>
       </article>
 
       <article class="blog-post" data-category="computing" data-keywords="MacBook computer processor apps browsing writing video editing design software keyboard ports screen weight charger monitor projector hub adapter storage drive">
@@ -54,9 +59,11 @@
           <div class="blog-image blog-image--laptop blog-image--cutout">
             <img src="{{ url_for('static', filename='image/floatinglaptop.png') }}" width="466" height="580" alt="Open silver laptop with a red and black screen" decoding="async" />
           </div>
-          <p class="blog-meta"><span>Computing</span><span>1 min read</span></p>
+          {{ post_meta("Computing", post_dates["choose-a-laptop"]) }}
           <h2 id="choose-a-laptop">How to choose a laptop for work or school</h2>
         </a>
+        <a class="blog-comment-count" href="{{ url_for('routes.blog_article', slug='choose-a-laptop', _anchor='comments') }}"
+           aria-describedby="choose-a-laptop">{{ comment_label(comment_counts.get("choose-a-laptop", 0)) }}</a>
       </article>
 
       <article class="blog-post" data-category="phones" data-keywords="Apple iPad tablet stylus handwriting notes note taking study school classes meetings PDF file export cloud sync backup">
@@ -64,9 +71,11 @@
           <div class="blog-image">
             <img src="{{ url_for('static', filename='image/ipad2.jpg') }}" width="736" height="981" alt="Pink iPad with a stylus" loading="lazy" decoding="async" />
           </div>
-          <p class="blog-meta"><span>Phones &amp; tablets</span><span>1 min read</span></p>
+          {{ post_meta("Phones & tablets", post_dates["tablet-note-taking"]) }}
           <h2 id="tablet-note-taking">Set up your tablet for better note taking</h2>
         </a>
+        <a class="blog-comment-count" href="{{ url_for('routes.blog_article', slug='tablet-note-taking', _anchor='comments') }}"
+           aria-describedby="tablet-note-taking">{{ comment_label(comment_counts.get("tablet-note-taking", 0)) }}</a>
       </article>
 
       <article class="blog-post" data-category="gaming" data-keywords="gamepad console PC Bluetooth wired wireless USB cable adapter controller compatibility grip buttons triggers analog sticks stick drift charging battery">
@@ -74,9 +83,11 @@
           <div class="blog-image blog-image--gaming blog-image--cutout">
             <img src="{{ url_for('static', filename='image/ed29b763-e547-4d79-8190-07128b311aa9_removalai_preview.png') }}" width="600" height="600" alt="Blue game controller with gold accents" loading="lazy" decoding="async" />
           </div>
-          <p class="blog-meta"><span>Gaming</span><span>1 min read</span></p>
+          {{ post_meta("Gaming", post_dates["choose-a-game-controller"]) }}
           <h2 id="choose-a-game-controller">What to look for in a game controller</h2>
         </a>
+        <a class="blog-comment-count" href="{{ url_for('routes.blog_article', slug='choose-a-game-controller', _anchor='comments') }}"
+           aria-describedby="choose-a-game-controller">{{ comment_label(comment_counts.get("choose-a-game-controller", 0)) }}</a>
       </article>
 
       <article class="blog-post" data-category="wearables" data-keywords="smartwatch watch fitness running built-in GPS calls notifications phone compatibility sleep charging battery band comfort offline music cellular mobile plan">
@@ -84,9 +95,11 @@
           <div class="blog-image blog-image--watch blog-image--cutout">
             <img src="{{ url_for('static', filename='image/smartwatch.png') }}" width="461" height="600" alt="Smartwatch with a white band" loading="lazy" decoding="async" />
           </div>
-          <p class="blog-meta"><span>Wearables</span><span>1 min read</span></p>
+          {{ post_meta("Wearables", post_dates["smartwatch-features"]) }}
           <h2 id="smartwatch-features">Which smartwatch features will you actually use?</h2>
         </a>
+        <a class="blog-comment-count" href="{{ url_for('routes.blog_article', slug='smartwatch-features', _anchor='comments') }}"
+           aria-describedby="smartwatch-features">{{ comment_label(comment_counts.get("smartwatch-features", 0)) }}</a>
       </article>
     </div>
   </main>

@@ -207,6 +207,21 @@
     color: #245aa8;
 }
 
+.blog-comment-count {
+    display: block;
+    margin-top: var(--space-2);
+    padding: 0.65rem 0;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-muted);
+    font-size: 0.85rem;
+    text-decoration: none;
+}
+
+.blog-comment-count:hover {
+    color: var(--color-navy);
+    text-decoration: underline;
+}
+
 .blog-article-main {
     max-width: 60rem;
 }
@@ -252,6 +267,96 @@
 
 .blog-article-body p + h2 {
     margin-top: var(--space-4);
+}
+
+.blog-comments {
+    max-width: 65ch;
+    margin: var(--space-6) auto 0;
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border);
+}
+
+.blog-comment-empty,
+.blog-comment-list {
+    margin-top: var(--space-2);
+}
+
+.blog-comment-empty {
+    color: var(--color-muted);
+}
+
+.blog-comment-list {
+    list-style: none;
+}
+
+.blog-comment-list li {
+    padding: var(--space-2) 0;
+    border-bottom: 1px solid var(--color-border);
+    overflow-wrap: anywhere;
+}
+
+.blog-comment-byline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem var(--space-1);
+}
+
+.blog-comment-byline time {
+    color: var(--color-muted);
+    font-size: 0.8rem;
+}
+
+.blog-comment-list p {
+    margin-top: 0.35rem;
+    white-space: pre-wrap;
+}
+
+.blog-comment-form {
+    display: grid;
+    gap: var(--space-1);
+    margin-top: var(--space-4);
+}
+
+.blog-comment-form label {
+    font-weight: 600;
+}
+
+.blog-comment-form input,
+.blog-comment-form textarea {
+    width: 100%;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid var(--color-muted);
+    border-radius: var(--radius-sm);
+    background: var(--color-white);
+    color: var(--color-text);
+    font: inherit;
+}
+
+.blog-comment-form textarea {
+    resize: vertical;
+}
+
+.blog-comment-form button {
+    justify-self: start;
+    min-height: 2.75rem;
+    margin-top: var(--space-1);
+    padding: 0.5rem 1rem;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: var(--color-navy);
+    color: var(--color-white);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.blog-comment-form button:hover {
+    background: var(--color-navy-soft);
+}
+
+.blog-comment-error {
+    color: #9b2020;
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {

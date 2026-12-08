@@ -1,11 +1,12 @@
 {% extends "blog-layout.html" %}
+{% from "_blog-meta.html" import post_meta %}
 {% block title %}How to choose a laptop for work or school | Marvtech Blog{% endblock %}
 {% block description %}Pick a laptop for work or school by starting with your apps, then comparing portability and setup costs.{% endblock %}
 {% block content %}
   <main class="blog-main blog-article-main" id="main-content">
     <article class="blog-article" aria-labelledby="article-title">
       <header>
-        <p class="blog-meta"><span>Computing</span><span>1 min read</span></p>
+        {{ post_meta("Computing", published_on) }}
         <h1 id="article-title">How to choose a laptop for work or school</h1>
       </header>
 
@@ -24,5 +25,6 @@
         <p>List what you plan to connect, such as an external screen, a projector, or a storage drive. Look for the right ports on the exact model. If you’ll need a hub, adapter, or extra charger, include it in your comparison.</p>
       </div>
     </article>
+    {% include "_blog-comments.html" %}
   </main>
 {% endblock %}

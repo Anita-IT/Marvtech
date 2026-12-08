@@ -1,0 +1,9 @@
+{% macro post_meta(category, published_on) %}
+  <p class="blog-meta">
+    <span>{{ category }}</span>
+    <span><time datetime="{{ published_on.isoformat() }}">{{ published_on.strftime("%b %d, %Y") }}</time></span>
+    <span>1 min read</span>
+  </p>
+{% endmacro %}
+
+{% macro comment_label(count) %}{{ count }} {{ "comment" if count == 1 else "comments" }}{% endmacro %}
