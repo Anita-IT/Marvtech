@@ -6,13 +6,28 @@
   </p>
 {% endmacro %}
 
-{% macro post_comment_count(slug, count) %}
+{% macro post_actions(slug, comments, likes, liked, like_token) %}
+  <div class="blog-post-actions">
   <a class="blog-comment-count" href="{{ url_for('routes.blog_article', slug=slug, _anchor='comments') }}"
-     aria-label="{{ count }} {{ 'comment' if count == 1 else 'comments' }}" aria-describedby="{{ slug }}">
+     aria-label="{{ comments }} {{ 'comment' if comments == 1 else 'comments' }}" aria-describedby="{{ slug }}">
     <svg width="19" height="19" viewBox="0 0 16 16" fill="none" stroke="currentColor"
          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M3 2.5h10a1.5 1.5 0 0 1 1.5 1.5v6a1.5 1.5 0 0 1-1.5 1.5H7l-3.5 2.5v-2.5H3A1.5 1.5 0 0 1 1.5 10V4A1.5 1.5 0 0 1 3 2.5Z" />
     </svg>
-    <span>{{ count }}</span>
+    <span>{{ comments }}</span>
   </a>
+  <form class="blog-like-form" method="post" action="{{ url_for('routes.blog_like', slug=slug) }}">
+    <input type="hidden" name="like_token" value="{{ like_token }}">
+    <input type="hidden" name="liked" value="{{ '0' if liked else '1' }}">
+    <button class="blog-like-button" type="submit" aria-label="Like post"
+            aria-pressed="{{ 'true' if liked else 'false' }}" aria-describedby="{{ slug }} {{ slug }}-likes">
+      <span id="{{ slug }}-likes" class="blog-like-count" aria-live="polite">{{ likes }}</span>
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20.8 4.6a5.4 5.4 0 0 0-7.6 0L12 5.8l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6l1.2 1.2L12 21l7.6-7.6 1.2-1.2a5.4 5.4 0 0 0 0-7.6Z" />
+      </svg>
+    </button>
+    <p class="blog-like-error" role="status"></p>
+  </form>
+  </div>
 {% endmacro %}

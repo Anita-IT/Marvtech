@@ -207,21 +207,64 @@
     color: #245aa8;
 }
 
-.blog-comment-count {
+.blog-post-actions {
     display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-1);
+    margin-top: var(--space-2);
+    border-top: 1px solid var(--color-border);
+}
+
+.blog-comment-count,
+.blog-like-button {
+    display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    margin-top: var(--space-2);
-    padding: 0.65rem 0;
-    border-top: 1px solid var(--color-border);
+    min-width: 2.75rem;
+    min-height: 2.75rem;
     color: var(--color-ink);
     font-size: 0.9rem;
+}
+
+.blog-comment-count {
     text-decoration: none;
 }
 
 .blog-comment-count:hover {
     color: var(--color-navy);
     text-decoration: underline;
+}
+
+.blog-like-form {
+    display: grid;
+    justify-items: end;
+}
+
+.blog-like-button {
+    justify-content: end;
+    border: 0;
+    border-radius: 0.3rem;
+    background: transparent;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.blog-like-button svg {
+    color: #c92b48;
+}
+
+.blog-like-button[aria-pressed="true"] svg {
+    fill: currentColor;
+}
+
+.blog-like-button:disabled {
+    cursor: wait;
+}
+
+.blog-like-error {
+    color: #9b2020;
+    font-size: 0.8rem;
 }
 
 .blog-article-main {

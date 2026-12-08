@@ -2,7 +2,7 @@ from datetime import date
 from secrets import compare_digest, token_urlsafe
 
 from flask import Blueprint, abort, render_template, request, current_app, flash, redirect, session, url_for
-from app.services.blog_comments import add_comment, comment_counts, comments_for
+from app.services.blog_comments import add_comment, comment_counts, comments_for, post_likes, set_post_like
 from app.validators.contact import validate_contact_form
 from app.services.contact_email import build_contact_email, send_contact_email
 
@@ -63,9 +63,53 @@ def contact():
 
 
 
+def blog_form_token():
+    token = session.get("blog_comment_token")
+    if token is None:
+        token = token_urlsafe(32)
+        session["blog_comment_token"] = token
+    return token
+
+
 @routes_bp.route('/blog', methods=["GET"])
 def blog():
-    return render_template("blog.html", post_dates=BLOG_POST_DATES, comment_counts=comment_counts()), 200
+    reader_id = session.get("blog_reader_id")
+    if reader_id is None:
+        reader_id = token_urlsafe(24)
+        session["blog_reader_id"] = reader_id
+
+    like_counts, liked_posts = post_likes(reader_id)
+    return render_template(
+        "blog.html",
+        post_dates=BLOG_POST_DATES,
+        comment_counts=comment_counts(),
+        like_counts=like_counts,
+        liked_posts=liked_posts,
+        like_token=blog_form_token(),
+    ), 200
+
+
+@routes_bp.post("/blog/<slug>.html/like")
+def blog_like(slug):
+    if slug not in BLOG_POST_DATES:
+        abort(404)
+
+    request.max_content_length = 1024
+    reader_id = session.get("blog_reader_id")
+    token = session.get("blog_comment_token")
+    submitted_token = request.form.get("like_token", "")
+    if not reader_id or not token or not compare_digest(submitted_token.encode(), token.encode()):
+        abort(400)
+
+    state = request.form.get("liked")
+    if state not in ("0", "1"):
+        abort(400)
+    liked = state == "1"
+    count = set_post_like(slug, reader_id, liked)
+
+    if request.accept_mimetypes.best == "application/json":
+        return {"liked": liked, "count": count}
+    return redirect(url_for("routes.blog", _anchor=slug), code=303)
 
 
 @routes_bp.route("/blog/<slug>.html", methods=["GET", "POST"])
@@ -74,10 +118,7 @@ def blog_article(slug):
     if published_on is None:
         abort(404)
 
-    token = session.get("blog_comment_token")
-    if token is None:
-        token = token_urlsafe(32)
-        session["blog_comment_token"] = token
+    token = blog_form_token()
 
     name = message = ""
     error = None
