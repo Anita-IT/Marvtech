@@ -1,11 +1,12 @@
 {% extends "blog-layout.html" %}
+{% from "_blog-meta.html" import post_meta %}
 {% block title %}What to look for in a game controller | Marvtech Blog{% endblock %}
 {% block description %}Compare game controllers by platform support, comfort, and the condition of their buttons and sticks.{% endblock %}
 {% block content %}
   <main class="blog-main blog-article-main" id="main-content">
     <article class="blog-article" aria-labelledby="article-title">
       <header>
-        <p class="blog-meta"><span>Gaming</span><span>1 min read</span></p>
+        {{ post_meta("Gaming", published_on) }}
         <h1 id="article-title">What to look for in a game controller</h1>
       </header>
 
@@ -24,5 +25,6 @@
         <p>If you play at a desk, a wired controller can save you from having to charge a battery. If you play across the room, check whether the controller connects directly or needs a separate wireless adapter.</p>
       </div>
     </article>
+    {% include "_blog-comments.html" %}
   </main>
 {% endblock %}

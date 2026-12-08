@@ -1,0 +1,33 @@
+<section class="blog-comments" id="comments" aria-labelledby="blog-comments-title">
+  <h2 id="blog-comments-title">Comments ({{ comments|length }})</h2>
+  {% if comments %}
+    <ul class="blog-comment-list">
+      {% for comment in comments %}
+        <li>
+          <div class="blog-comment-byline">
+            <strong>{{ comment.name }}</strong>
+            <time datetime="{{ comment.created_at[:10] }}">{{ comment.created_at[:10] }}</time>
+          </div>
+          <p>{{ comment.message }}</p>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="blog-comment-empty">Be the first to leave a comment.</p>
+  {% endif %}
+
+  <form class="blog-comment-form" method="post"
+        action="{{ url_for('routes.blog_article', slug=slug, _anchor='comments') }}"
+        aria-labelledby="blog-comment-form-title">
+    <h3 id="blog-comment-form-title">Leave a comment</h3>
+    {% if comment_error %}
+      <p class="blog-comment-error" role="alert">{{ comment_error }}</p>
+    {% endif %}
+    <input type="hidden" name="comment_token" value="{{ comment_token }}">
+    <label for="comment-name">Name</label>
+    <input id="comment-name" name="name" autocomplete="name" maxlength="60" value="{{ comment_name }}" required>
+    <label for="comment-message">Comment</label>
+    <textarea id="comment-message" name="message" rows="4" maxlength="1000" required>{{ comment_message }}</textarea>
+    <button type="submit">Post comment</button>
+  </form>
+</section>

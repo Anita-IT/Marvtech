@@ -1,11 +1,12 @@
 {% extends "blog-layout.html" %}
+{% from "_blog-meta.html" import post_meta %}
 {% block title %}Which smartwatch features will you actually use? | Marvtech Blog{% endblock %}
 {% block description %}Choose a smartwatch based on the wrist features you need, how it works with your phone, and when you can charge it.{% endblock %}
 {% block content %}
   <main class="blog-main blog-article-main" id="main-content">
     <article class="blog-article" aria-labelledby="article-title">
       <header>
-        <p class="blog-meta"><span>Wearables</span><span>1 min read</span></p>
+        {{ post_meta("Wearables", published_on) }}
         <h1 id="article-title">Which smartwatch features will you actually use?</h1>
       </header>
 
@@ -24,5 +25,6 @@
         <p>Look up the exact model and check which features work without a nearby phone. Offline music may depend on your app, and making calls from the watch may require the cellular model and a compatible mobile plan.</p>
       </div>
     </article>
+    {% include "_blog-comments.html" %}
   </main>
 {% endblock %}

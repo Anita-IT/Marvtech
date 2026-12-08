@@ -12,10 +12,12 @@ COPY backend/app ./backend/app
 COPY backend/run.py ./backend/run.py
 COPY frontend ./frontend
 
-RUN useradd --create-home appuser
+RUN useradd --create-home appuser \
+    && install -d -o appuser -g appuser /app/backend/instance
 USER appuser
 
 WORKDIR /app/backend
+VOLUME ["/app/backend/instance"]
 
 EXPOSE 5000
 

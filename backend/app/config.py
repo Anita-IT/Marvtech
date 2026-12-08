@@ -6,6 +6,7 @@ load_dotenv()
 
 class Config:
     SECRET_KEY = os.getenv("SECRET_KEY")
+    BLOG_COMMENTS_DB = os.getenv("BLOG_COMMENTS_DB")
 
     RESEND_API_KEY = os.getenv("RESEND_API_KEY")
 

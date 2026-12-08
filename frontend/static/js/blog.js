@@ -55,3 +55,34 @@ blogSearchInput.addEventListener("input", () => {
     searchTerms = [];
     updateBlogResults();
 });
+
+document.querySelectorAll(".blog-like-form").forEach((form) => {
+    form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const button = form.querySelector("button");
+        const countLabel = form.querySelector(".blog-like-count");
+        const error = form.querySelector(".blog-like-error");
+        const nextState = form.elements.namedItem("liked");
+        button.disabled = true;
+        error.textContent = "";
+
+        try {
+            const response = await fetch(form.action, {
+                method: "POST",
+                headers: { Accept: "application/json" },
+                body: new URLSearchParams(new FormData(form)),
+            });
+            if (!response.ok) throw new Error("Like request failed");
+
+            const { liked, count } = await response.json();
+            button.setAttribute("aria-pressed", String(liked));
+            countLabel.textContent = count;
+            nextState.value = liked ? "0" : "1";
+        } catch {
+            error.textContent = "Couldn’t save your like. Try again.";
+        } finally {
+            button.disabled = false;
+        }
+    });
+});
