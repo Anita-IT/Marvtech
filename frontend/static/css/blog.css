@@ -208,12 +208,14 @@
 }
 
 .blog-comment-count {
-    display: block;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
     margin-top: var(--space-2);
     padding: 0.65rem 0;
     border-top: 1px solid var(--color-border);
-    color: var(--color-muted);
-    font-size: 0.85rem;
+    color: var(--color-ink);
+    font-size: 0.9rem;
     text-decoration: none;
 }
 

@@ -1,5 +1,5 @@
 {% extends "blog-layout.html" %}
-{% from "_blog-meta.html" import post_meta, comment_label %}
+{% from "_blog-meta.html" import post_meta, post_comment_count %}
 {% block title %}Blog | Marvtech{% endblock %}
 {% block description %}Browse practical Marvtech guides on phones, laptops, audio, gaming, and everyday tech.{% endblock %}
 {% block extra_head %}
@@ -38,8 +38,7 @@
           {{ post_meta("Phones & tablets", post_dates["buying-your-next-phone"]) }}
           <h2 id="buying-your-next-phone">What to check before buying your next phone</h2>
         </a>
-        <a class="blog-comment-count" href="{{ url_for('routes.blog_article', slug='buying-your-next-phone', _anchor='comments') }}"
-           aria-describedby="buying-your-next-phone">{{ comment_label(comment_counts.get("buying-your-next-phone", 0)) }}</a>
+        {{ post_comment_count("buying-your-next-phone", comment_counts.get("buying-your-next-phone", 0)) }}
       </article>
 
       <article class="blog-post" data-category="audio" data-keywords="JBL wireless Bluetooth noise cancellation noise cancelling earbuds over-ear listening microphone calls comfort commuting travel workout battery charging case">
@@ -50,8 +49,7 @@
           {{ post_meta("Audio", post_dates["earbuds-or-headphones"]) }}
           <h2 id="earbuds-or-headphones">Earbuds or headphones? How to choose</h2>
         </a>
-        <a class="blog-comment-count" href="{{ url_for('routes.blog_article', slug='earbuds-or-headphones', _anchor='comments') }}"
-           aria-describedby="earbuds-or-headphones">{{ comment_label(comment_counts.get("earbuds-or-headphones", 0)) }}</a>
+        {{ post_comment_count("earbuds-or-headphones", comment_counts.get("earbuds-or-headphones", 0)) }}
       </article>
 
       <article class="blog-post" data-category="computing" data-keywords="MacBook computer processor apps browsing writing video editing design software keyboard ports screen weight charger monitor projector hub adapter storage drive">
@@ -62,8 +60,7 @@
           {{ post_meta("Computing", post_dates["choose-a-laptop"]) }}
           <h2 id="choose-a-laptop">How to choose a laptop for work or school</h2>
         </a>
-        <a class="blog-comment-count" href="{{ url_for('routes.blog_article', slug='choose-a-laptop', _anchor='comments') }}"
-           aria-describedby="choose-a-laptop">{{ comment_label(comment_counts.get("choose-a-laptop", 0)) }}</a>
+        {{ post_comment_count("choose-a-laptop", comment_counts.get("choose-a-laptop", 0)) }}
       </article>
 
       <article class="blog-post" data-category="phones" data-keywords="Apple iPad tablet stylus handwriting notes note taking study school classes meetings PDF file export cloud sync backup">
@@ -74,8 +71,7 @@
           {{ post_meta("Phones & tablets", post_dates["tablet-note-taking"]) }}
           <h2 id="tablet-note-taking">Set up your tablet for better note taking</h2>
         </a>
-        <a class="blog-comment-count" href="{{ url_for('routes.blog_article', slug='tablet-note-taking', _anchor='comments') }}"
-           aria-describedby="tablet-note-taking">{{ comment_label(comment_counts.get("tablet-note-taking", 0)) }}</a>
+        {{ post_comment_count("tablet-note-taking", comment_counts.get("tablet-note-taking", 0)) }}
       </article>
 
       <article class="blog-post" data-category="gaming" data-keywords="gamepad console PC Bluetooth wired wireless USB cable adapter controller compatibility grip buttons triggers analog sticks stick drift charging battery">
@@ -86,8 +82,7 @@
           {{ post_meta("Gaming", post_dates["choose-a-game-controller"]) }}
           <h2 id="choose-a-game-controller">What to look for in a game controller</h2>
         </a>
-        <a class="blog-comment-count" href="{{ url_for('routes.blog_article', slug='choose-a-game-controller', _anchor='comments') }}"
-           aria-describedby="choose-a-game-controller">{{ comment_label(comment_counts.get("choose-a-game-controller", 0)) }}</a>
+        {{ post_comment_count("choose-a-game-controller", comment_counts.get("choose-a-game-controller", 0)) }}
       </article>
 
       <article class="blog-post" data-category="wearables" data-keywords="smartwatch watch fitness running built-in GPS calls notifications phone compatibility sleep charging battery band comfort offline music cellular mobile plan">
@@ -98,8 +93,7 @@
           {{ post_meta("Wearables", post_dates["smartwatch-features"]) }}
           <h2 id="smartwatch-features">Which smartwatch features will you actually use?</h2>
         </a>
-        <a class="blog-comment-count" href="{{ url_for('routes.blog_article', slug='smartwatch-features', _anchor='comments') }}"
-           aria-describedby="smartwatch-features">{{ comment_label(comment_counts.get("smartwatch-features", 0)) }}</a>
+        {{ post_comment_count("smartwatch-features", comment_counts.get("smartwatch-features", 0)) }}
       </article>
     </div>
   </main>
